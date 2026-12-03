@@ -1,0 +1,25 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python Bytecode & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# ML Model Weights (Stored in Drive/Local, not Git)
+*.pth
+*.pt
+*.onnx
+
+# Database Local Volumes
+postgres_data/
+
+# macOS & IDE
+.DS_Store
+.vscode/
+.idea/
