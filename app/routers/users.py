@@ -1,3 +1,4 @@
+import re
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -5,7 +6,12 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.models.models import DietaryRestriction, User, UserRestriction
-from app.schemas.schemas import UpdateRestrictionsRequest, UserProfileResponse
+from app.schemas.schemas import (
+    CustomRestrictionRequest,
+    DietaryRestrictionItem,
+    UpdateRestrictionsRequest,
+    UserProfileResponse,
+)
 
 router = APIRouter(prefix="/api", tags=["User Profile"])
 
@@ -56,6 +62,23 @@ def _validate_restriction_codes(db: Session, codes: List[str]) -> List[str]:
 
     return unique_codes
 
+def _slugify_custom_label(raw_label: str) -> str:
+    """Convert user-entered tag text into a safe, deterministic restriction code."""
+    normalized = raw_label.strip().lower()
+    tr_map = str.maketrans("çğıöşü", "cgiosu")
+    ascii_label = normalized.translate(tr_map)
+    slug = re.sub(r"[^a-z0-9]+", "_", ascii_label).strip("_")
+    if not slug:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Custom restriction label cannot be empty.",
+        )
+    return f"custom_{slug[:40]}"
+
+@router.get("/dietary-restrictions", response_model=List[DietaryRestrictionItem])
+def list_dietary_restrictions(db: Session = Depends(get_db)) -> List[DietaryRestrictionItem]:
+    """Return all available dietary restrictions directly from PostgreSQL."""
+    return db.query(DietaryRestriction).order_by(DietaryRestriction.code.asc()).all()
 
 @router.get("/profile", response_model=UserProfileResponse)
 def get_user_profile(db: Session = Depends(get_db)) -> UserProfileResponse:
@@ -81,3 +104,27 @@ def update_user_restrictions(
     db.commit()
     db.refresh(user)
     return _build_profile_response(user)
+
+@router.post("/profile/restrictions/custom", response_model=DietaryRestrictionItem)
+def create_custom_restriction(
+    payload: CustomRestrictionRequest,
+    db: Session = Depends(get_db),
+) -> DietaryRestrictionItem:
+    """Create a custom restriction tag in dietary_restrictions if not already present."""
+    clean_label = payload.label.strip()
+    code = _slugify_custom_label(clean_label)
+
+    existing = db.query(DietaryRestriction).filter(DietaryRestriction.code == code).first()
+    if existing:
+        return existing
+
+    # Store custom tag with ALLERGENS.OTHER key and readable label in description
+    new_item = DietaryRestriction(
+        code=code,
+        i18n_key=f"ALLERGENS.CUSTOM_{code.upper()}",
+        description=clean_label,
+    )
+    db.add(new_item)
+    db.commit()
+    db.refresh(new_item)
+    return new_item

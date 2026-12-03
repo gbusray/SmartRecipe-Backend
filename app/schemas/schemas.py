@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
 class UserProfileResponse(BaseModel):
@@ -99,3 +99,18 @@ class ChatSessionDetailResponse(ChatSessionResponse):
     """Detailed chat session payload including ordered messages."""
 
     messages: List[ChatMessageResponse] = []
+
+class DietaryRestrictionItem(BaseModel):
+    """Lookup item returned from dietary_restrictions table."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    code: str
+    i18nKey: str = Field(validation_alias="i18n_key")
+    description: Optional[str] = None
+
+
+class CustomRestrictionRequest(BaseModel):
+    """Payload for adding a user-defined custom restriction tag."""
+
+    label: str
