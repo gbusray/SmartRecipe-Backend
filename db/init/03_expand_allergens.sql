@@ -15,6 +15,7 @@ VALUES
 
     -- 1. Süt, Yumurta ve Hayvansal Gıdalar
     ('no_cow_milk', 'ALLERGENS.NO_COW_MILK', 'Excludes cow milk and dairy products.'),
+    ('no_milk_cheese_ok', 'ALLERGENS.NO_MILK_CHEESE_OK', 'Excludes all dairy products (milk, yogurt, cream, butter, kefir), while cheese and cheese derivatives are tolerated and allowed.'),
     ('no_goat_sheep_milk', 'ALLERGENS.NO_GOAT_SHEEP_MILK', 'Excludes goat milk, sheep milk, and their products.'),
     ('no_egg', 'ALLERGENS.NO_EGG', 'Excludes eggs, especially egg white and egg derivatives.'),
     ('no_red_meat', 'ALLERGENS.NO_RED_MEAT', 'Excludes beef, lamb, pork, and other red meats.'),

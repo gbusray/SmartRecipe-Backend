@@ -93,6 +93,7 @@ CREATE TABLE chat_messages (
     image_url TEXT,
     hidden_context JSONB,
     cnn_metadata JSONB,
+    adaptation_data JSONB,
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 

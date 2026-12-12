@@ -1,3 +1,5 @@
+from typing import Optional
+
 try:
     from pydantic_settings import BaseSettings, SettingsConfigDict
 except ImportError:  # pragma: no cover - fallback for pydantic v1
@@ -19,6 +21,13 @@ class Settings(BaseSettings):
 
     # Angular frontend origin for CORS
     frontend_origin: str = "http://localhost:4200"
+
+    # Google Gemini LLM configuration
+    gemini_api_key: Optional[str] = None
+    gemini_model: str = "gemini-3.5-flash"
+    gemini_temperature: float = 0.2
+    gemini_thinking_level: str = "low"
+    gemini_timeout_seconds: int = 30
 
     if SettingsConfigDict is dict:
         class Config:

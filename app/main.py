@@ -8,8 +8,9 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.core.database import get_db
-from app.routers import chat, recipes, users
+from app.core.database import engine, get_db
+from app.core.security import hash_password
+from app.routers import auth, chat, recipes, users
 from app.services.cnn_service import EfficientNetFoodClassifier
 
 logger = logging.getLogger(__name__)
@@ -62,6 +63,67 @@ async def lifespan(app: FastAPI):
     else:
         logger.warning("EfficientNet-B1 weights not found at %s; running in stub mode", weights_path)
 
+    # Ensure existing PostgreSQL volumes receive Phase 1 schema & lookup updates idempotently
+    try:
+        with engine.begin() as conn:
+            conn.execute(
+                text(
+                    "ALTER TABLE chat_messages "
+                    "ADD COLUMN IF NOT EXISTS adaptation_data JSONB"
+                )
+            )
+            conn.execute(
+                text(
+                    "INSERT INTO dietary_restrictions (code, i18n_key, description) "
+                    "VALUES ("
+                    "  'no_milk_cheese_ok', "
+                    "  'ALLERGENS.NO_MILK_CHEESE_OK', "
+                    "  'Excludes all dairy products (milk, yogurt, cream, butter, kefir), while cheese and cheese derivatives are tolerated and allowed.'"
+                    ") "
+                    "ON CONFLICT (code) DO UPDATE SET "
+                    "  i18n_key = EXCLUDED.i18n_key, "
+                    "  description = EXCLUDED.description"
+                )
+            )
+            conn.execute(
+                text(
+                    "CREATE TABLE IF NOT EXISTS password_reset_tokens ("
+                    "  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),"
+                    "  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,"
+                    "  code_hash VARCHAR(255) NOT NULL,"
+                    "  expires_at TIMESTAMPTZ NOT NULL,"
+                    "  used_at TIMESTAMPTZ,"
+                    "  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP"
+                    ")"
+                )
+            )
+            conn.execute(
+                text(
+                    "CREATE INDEX IF NOT EXISTS idx_password_reset_user "
+                    "ON password_reset_tokens(user_id, created_at DESC)"
+                )
+            )
+            # Upgrade placeholder bcrypt hash on the seeded dev account if still unchanged
+            placeholder_hash = "$2b$12$KIX/x8p2vL9zQ1wR5tY8uO.7kM3nJ6pL2wQ9xR4vT1yU8iO0pA2eC"
+            conn.execute(
+                text(
+                    "UPDATE users SET password_hash = :real_hash "
+                    "WHERE email = 'gevherbusra@smartrecipe.app' AND password_hash = :placeholder"
+                ),
+                {
+                    "real_hash": hash_password("SmartRecipe2026!"),
+                    "placeholder": placeholder_hash,
+                },
+            )
+            classic_seed_path = Path("db/init/07_classic_recipes_catalog.sql")
+            if classic_seed_path.exists():
+                conn.execute(text(classic_seed_path.read_text(encoding="utf-8")))
+            custom_scope_path = Path("db/init/08_scope_custom_restrictions_per_user.sql")
+            if custom_scope_path.exists():
+                conn.execute(text(custom_scope_path.read_text(encoding="utf-8")))
+    except Exception as exc:
+        logger.warning("Skipped startup schema/lookup check: %s", exc)
+
     yield
 
     
@@ -81,6 +143,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(recipes.router)
 app.include_router(chat.router)
@@ -102,6 +165,8 @@ def health_check(db: Session = Depends(get_db)) -> dict:
             "status": "healthy",
             "database": "connected",
             "model_loaded": app.state.food_classifier is not None,
+            "llm_configured": bool(settings.gemini_api_key),
+            "llm_model": settings.gemini_model,
             "service": "SmartRecipeAssistant API",
         }
     except Exception as exc:

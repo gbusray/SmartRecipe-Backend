@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Literal, Optional
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
@@ -10,9 +10,77 @@ class UserProfileResponse(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
+    id: UUID
     name: str
     email: EmailStr
     activeAllergens: List[str]
+
+
+class RegisterRequest(BaseModel):
+    """Request schema for creating a new user account with optional dietary restrictions."""
+
+    name: str = Field(min_length=2, max_length=100)
+    email: EmailStr
+    password: str = Field(min_length=6, max_length=128)
+    activeAllergens: List[str] = Field(default_factory=list)
+    customRestrictions: List[str] = Field(default_factory=list)
+
+
+class LoginRequest(BaseModel):
+    """Request schema for email/password authentication."""
+
+    email: EmailStr
+    password: str = Field(min_length=1, max_length=128)
+
+
+class AuthResponse(BaseModel):
+    """JWT access token plus authenticated user profile payload."""
+
+    accessToken: str
+    tokenType: str = "bearer"
+    user: UserProfileResponse
+
+
+class UpdateProfileRequest(BaseModel):
+    """Request schema for updating a user's display name and email."""
+
+    name: str = Field(min_length=2, max_length=100)
+    email: EmailStr
+
+
+class ChangePasswordRequest(BaseModel):
+    """Request schema for authenticated password change inside Profile settings."""
+
+    currentPassword: str = Field(min_length=1, max_length=128)
+    newPassword: str = Field(min_length=6, max_length=128)
+
+
+class ForgotPasswordRequest(BaseModel):
+    """Request schema initiating a password reset flow for an email address."""
+
+    email: EmailStr
+
+
+class ForgotPasswordResponse(BaseModel):
+    """Response schema for forgot-password requests."""
+
+    message: str
+    expiresInMinutes: int = 15
+    devResetCode: Optional[str] = None
+
+
+class ResetPasswordRequest(BaseModel):
+    """Request schema verifying a reset code and setting a new password."""
+
+    email: EmailStr
+    resetCode: str = Field(min_length=6, max_length=12)
+    newPassword: str = Field(min_length=6, max_length=128)
+
+
+class MessageResponse(BaseModel):
+    """Generic confirmation payload."""
+
+    message: str
 
 
 class UpdateRestrictionsRequest(BaseModel):
@@ -43,6 +111,13 @@ class SaveRecipeRequest(BaseModel):
     appliedRestrictions: List[str] = []
 
 
+class UpdateSavedRecipeRequest(BaseModel):
+    """Request payload for updating a saved recipe's cover image or title."""
+
+    imageUrl: Optional[str] = None
+    title: Optional[str] = None
+
+
 class SavedRecipeResponse(BaseModel):
     """Response schema for recipes stored in the user's personal vault."""
 
@@ -55,14 +130,96 @@ class SavedRecipeResponse(BaseModel):
     appliedRestrictions: List[str]
     createdAt: datetime
 
+class ActiveRestrictionContext(BaseModel):
+    """Normalized dietary restriction entry (standard or custom_...) passed to LLM."""
+
+    code: str
+    label: str
+    isCustom: bool = False
+    description: Optional[str] = None
+
+
+class ChatPreferences(BaseModel):
+    """Optional adaptation preferences such as kitchen appliance or serving count."""
+
+    appliance: Literal["standard", "thermomix", "airfryer"] = "standard"
+    servings: Optional[int] = Field(default=None, ge=1, le=20)
+
+
+class AllergenAlert(BaseModel):
+    """Explicit allergen conflict warning surfaced in the structured UI card."""
+
+    allergenCode: Optional[str] = None
+    allergenLabel: str
+    severity: Literal["critical", "warning", "info"] = "warning"
+    conflictingIngredient: str
+    reason: str
+
+
+class IngredientSubstitution(BaseModel):
+    """Original-to-safe ingredient replacement pair with ratio and culinary rationale."""
+
+    originalIngredient: str
+    replacementIngredient: str
+    ratioOrAmount: str
+    reason: str
+    affectedRestrictionCode: Optional[str] = None
+
+
+class AdaptedIngredient(BaseModel):
+    """Single ingredient line in the adapted safe recipe."""
+
+    item: str
+    amount: str
+    isSubstituted: bool = False
+    note: Optional[str] = None
+
+
+class ApplianceTip(BaseModel):
+    """Optional step-by-step cooking instructions tailored to a kitchen appliance."""
+
+    appliance: str
+    instruction: str = ""
+    steps: List[str] = Field(default_factory=list)
+
+
+class AdaptedRecipeDetail(BaseModel):
+    """Structured safe recipe compatible with user_saved_recipes storage."""
+
+    title: str
+    servings: int = Field(default=2, ge=1)
+    prepTimeMin: int = Field(default=20, ge=1)
+    ingredients: List[AdaptedIngredient] = Field(default_factory=list)
+    steps: List[str] = Field(default_factory=list)
+    applianceTips: List[ApplianceTip] = Field(default_factory=list)
+    safetyNotes: List[str] = Field(default_factory=list)
+
+
+class RecipeAdaptationPayload(BaseModel):
+    """Structured Gemini LLM response schema persisted on AI chat messages."""
+
+    responseType: Literal["recipe_adaptation", "general_chat", "clarification_needed"]
+    language: Literal["tr", "en"]
+    safetyStatus: Literal["safe", "adapted_with_warnings", "unsafe_cannot_adapt"] = "safe"
+    summaryText: str
+    appliedRestrictions: List[ActiveRestrictionContext] = Field(default_factory=list)
+    allergenAlerts: List[AllergenAlert] = Field(default_factory=list)
+    substitutions: List[IngredientSubstitution] = Field(default_factory=list)
+    adaptedRecipe: Optional[AdaptedRecipeDetail] = None
+    followUpSuggestions: List[str] = Field(default_factory=list)
+
+
 class ChatMessageCreateRequest(BaseModel):
     """Request schema for appending a new message to a chat session."""
 
     sender: str  # 'user' or 'ai'
     messageText: str
+    language: Literal["tr", "en"] = "tr"
     imageUrl: Optional[str] = None
     hiddenContext: Optional[Dict[str, Any]] = None
     cnnMetadata: Optional[Dict[str, Any]] = None
+    activeRestrictions: Optional[List[ActiveRestrictionContext]] = None
+    preferences: Optional[ChatPreferences] = None
 
 
 class ChatMessageResponse(BaseModel):
@@ -75,7 +232,15 @@ class ChatMessageResponse(BaseModel):
     imageUrl: Optional[str] = None
     hiddenContext: Optional[Dict[str, Any]] = None
     cnnMetadata: Optional[Dict[str, Any]] = None
+    adaptationData: Optional[RecipeAdaptationPayload] = None
     createdAt: datetime
+
+
+class ChatTurnResponse(BaseModel):
+    """Combined response containing the persisted user message and generated AI reply."""
+
+    userMessage: ChatMessageResponse
+    aiMessage: Optional[ChatMessageResponse] = None
 
 
 class ChatSessionCreateRequest(BaseModel):

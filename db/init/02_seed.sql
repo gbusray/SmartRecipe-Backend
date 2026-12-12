@@ -51,74 +51,24 @@ ON CONFLICT (user_id, restriction_code) DO NOTHING;
 INSERT INTO recipes (id, title_key, recipe_type, image_url, tag_keys, conflicting_allergens, base_recipe_json)
 VALUES
     (
-        'legacy_sw_meatballs_001',
-        'RECIPES.MEATBALLS',
-        'granny',
-        'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&q=80&w=800',
-        ARRAY['RECIPES.TAGS.LEGACY', 'RECIPES.TAGS.CONTAINS_DAIRY', 'RECIPES.TAGS.CONTAINS_GLUTEN'],
-        ARRAY['gluten_free', 'dairy_free'],
-        '{
-            "servings": 4,
-            "prep_time_min": 35,
-            "ingredients": [
-                {"item": "Ground Beef", "amount": "500g", "allergen_flag": null},
-                {"item": "Wheat Breadcrumbs", "amount": "1/2 cup", "allergen_flag": "gluten_free"},
-                {"item": "Cow Milk (for gravy)", "amount": "1 cup", "allergen_flag": "dairy_free"},
-                {"item": "Wheat Flour", "amount": "2 tbsp", "allergen_flag": "gluten_free"},
-                {"item": "Grated Onion", "amount": "1 medium", "allergen_flag": null},
-                {"item": "Egg", "amount": "1 large", "allergen_flag": null}
-            ],
-            "steps": [
-                "Mix grated onion, ground beef, egg, and breadcrumbs in a bowl.",
-                "Roll into small meatballs and sear in a pan until golden brown.",
-                "Whisk flour and milk into pan drippings to create a traditional creamy gravy."
-            ]
-        }'::jsonb
-    ),
-    (
         'classic_burger_002',
         'RECIPES.BURGER',
         'classic',
         'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=800',
         ARRAY['RECIPES.TAGS.CLASSIC', 'RECIPES.TAGS.HIGH_PROTEIN'],
-        ARRAY['gluten_free', 'no_tomato'],
+        ARRAY['no_red_meat', 'no_tomato'],
         '{
             "servings": 2,
-            "prep_time_min": 20,
+            "prep_time_min": 25,
             "ingredients": [
-                {"item": "Beef Burger Patty", "amount": "300g", "allergen_flag": null},
-                {"item": "Wheat Brioche Bun", "amount": "2 buns", "allergen_flag": "gluten_free"},
-                {"item": "Cheddar Cheese Slice", "amount": "2 slices", "allergen_flag": null},
-                {"item": "Sliced Tomato", "amount": "2 slices", "allergen_flag": "no_tomato"},
-                {"item": "Lettuce", "amount": "2 leaves", "allergen_flag": null}
+                {"item": "Dana Döş Kıyma", "amount": "500 g", "allergen_flag": "no_red_meat"},
+                {"item": "Ketçap", "amount": "1 yemek kaşığı (15 ml)", "allergen_flag": "no_tomato"},
+                {"item": "Tuz", "amount": "1 çay kaşığı (5 g)", "allergen_flag": null},
+                {"item": "Karabiber", "amount": "1/2 çay kaşığı", "allergen_flag": null}
             ],
             "steps": [
-                "Season beef patties with salt and black pepper and grill for 4 minutes per side.",
-                "Top with cheddar cheese during the last minute to melt.",
-                "Assemble inside toasted buns with lettuce and tomato."
-            ]
-        }'::jsonb
-    ),
-    (
-        'legacy_trilece_003',
-        'RECIPES.TRILECE',
-        'granny',
-        'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=800',
-        ARRAY['RECIPES.TAGS.LEGACY', 'RECIPES.TAGS.CONTAINS_DAIRY', 'RECIPES.TAGS.CONTAINS_GLUTEN'],
-        ARRAY['gluten_free', 'dairy_free'],
-        '{
-            "servings": 6,
-            "prep_time_min": 45,
-            "ingredients": [
-                {"item": "Cow Milk", "amount": "1 Liter", "i18n_key": "RECIPES.INGREDIENTS.MILK", "allergen_flag": "dairy_free"},
-                {"item": "Wheat Flour", "amount": "2 Cups", "i18n_key": "RECIPES.INGREDIENTS.FLOUR", "allergen_flag": "gluten_free"},
-                {"item": "White Sugar", "amount": "1 Cup", "i18n_key": "RECIPES.INGREDIENTS.SUGAR", "allergen_flag": null},
-                {"item": "Eggs", "amount": "5 large", "allergen_flag": null}
-            ],
-            "steps": [
-                "Whisk eggs and sugar until fluffy, then gently fold in wheat flour.",
-                "Bake sponge cake at 170C for 30 minutes and poke holes once cooled.",
-                "Pour traditional milk mixture over the sponge and chill."
+                "500 g dana döş kıymayı ketçap, tuz ve karabiberle nazikçe harmanlayıp köfte başı ~200 g kalın köfteler hazırlayın.",
+                "Kızgın tavada iki yüzünü mühürleyip kalın olduğu için fırında içini pişirin."
             ]
         }'::jsonb
     )

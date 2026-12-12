@@ -5,17 +5,16 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.models.models import Recipe, UserSavedRecipe
+from app.core.security import get_current_user
+from app.models.models import Recipe, User, UserSavedRecipe
 from app.schemas.schemas import (
     RecipeResponse,
     SavedRecipeResponse,
     SaveRecipeRequest,
+    UpdateSavedRecipeRequest,
 )
 
 router = APIRouter(prefix="/api", tags=["Recipes"])
-
-# Seeded developer user UUID from db/init/02_seed.sql
-DEFAULT_USER_ID = "11111111-1111-1111-1111-111111111111"
 
 
 def _to_recipe_response(recipe: Recipe) -> RecipeResponse:
@@ -85,15 +84,41 @@ def get_recipe_detail(
 
 
 @router.get("/saved-recipes", response_model=List[SavedRecipeResponse])
-def list_saved_recipes(db: Session = Depends(get_db)) -> List[SavedRecipeResponse]:
-    """Return all saved/adapted recipes for the current user."""
+def list_saved_recipes(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> List[SavedRecipeResponse]:
+    """Return all saved/adapted recipes for the authenticated user."""
     saved_items = (
         db.query(UserSavedRecipe)
-        .filter(UserSavedRecipe.user_id == DEFAULT_USER_ID)
+        .filter(UserSavedRecipe.user_id == current_user.id)
         .order_by(UserSavedRecipe.created_at.desc())
         .all()
     )
     return [_to_saved_recipe_response(item) for item in saved_items]
+
+
+@router.get("/saved-recipes/{saved_recipe_id}", response_model=SavedRecipeResponse)
+def get_saved_recipe_detail(
+    saved_recipe_id: UUID,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> SavedRecipeResponse:
+    """Return full details for a single saved recipe belonging to the authenticated user."""
+    saved_item = (
+        db.query(UserSavedRecipe)
+        .filter(
+            UserSavedRecipe.id == saved_recipe_id,
+            UserSavedRecipe.user_id == current_user.id,
+        )
+        .first()
+    )
+    if not saved_item:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Saved recipe not found.",
+        )
+    return _to_saved_recipe_response(saved_item)
 
 
 @router.post(
@@ -103,9 +128,10 @@ def list_saved_recipes(db: Session = Depends(get_db)) -> List[SavedRecipeRespons
 )
 def save_adapted_recipe(
     payload: SaveRecipeRequest,
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> SavedRecipeResponse:
-    """Save an AI-adapted recipe into the user's personal vault."""
+    """Save an AI-adapted recipe into the authenticated user's personal vault."""
     valid_source_id = None
     if payload.sourceRecipeId:
         existing_recipe = (
@@ -117,7 +143,7 @@ def save_adapted_recipe(
             valid_source_id = payload.sourceRecipeId
 
     new_saved = UserSavedRecipe(
-        user_id=DEFAULT_USER_ID,
+        user_id=current_user.id,
         source_recipe_id=valid_source_id,
         title=payload.title,
         image_url=payload.imageUrl,
@@ -131,20 +157,66 @@ def save_adapted_recipe(
     return _to_saved_recipe_response(new_saved)
 
 
+@router.patch("/saved-recipes/{saved_recipe_id}", response_model=SavedRecipeResponse)
+def update_saved_recipe(
+    saved_recipe_id: UUID,
+    payload: UpdateSavedRecipeRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> SavedRecipeResponse:
+    """Update a saved recipe's cover image or title for the authenticated user."""
+    saved_item = (
+        db.query(UserSavedRecipe)
+        .filter(
+            UserSavedRecipe.id == saved_recipe_id,
+            UserSavedRecipe.user_id == current_user.id,
+        )
+        .first()
+    )
+    if not saved_item:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Saved recipe not found.",
+        )
+
+    if payload.imageUrl is not None:
+        cleaned_url = payload.imageUrl.strip()
+        if not cleaned_url:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Image URL cannot be empty.",
+            )
+        saved_item.image_url = cleaned_url
+
+    if payload.title is not None:
+        cleaned_title = payload.title.strip()
+        if len(cleaned_title) < 2:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Title must be at least 2 characters long.",
+            )
+        saved_item.title = cleaned_title
+
+    db.commit()
+    db.refresh(saved_item)
+    return _to_saved_recipe_response(saved_item)
+
+
 @router.delete(
     "/saved-recipes/{saved_recipe_id}",
     status_code=status.HTTP_204_NO_CONTENT,
 )
 def delete_saved_recipe(
     saved_recipe_id: UUID,
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> None:
-    """Delete a saved recipe from the user's personal vault."""
+    """Delete a saved recipe from the authenticated user's personal vault."""
     saved_item = (
         db.query(UserSavedRecipe)
         .filter(
             UserSavedRecipe.id == saved_recipe_id,
-            UserSavedRecipe.user_id == DEFAULT_USER_ID,
+            UserSavedRecipe.user_id == current_user.id,
         )
         .first()
     )
