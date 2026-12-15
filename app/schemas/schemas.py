@@ -33,6 +33,12 @@ class LoginRequest(BaseModel):
     password: str = Field(min_length=1, max_length=128)
 
 
+class GoogleAuthRequest(BaseModel):
+    """Request schema for Google Identity Services ID token authentication."""
+
+    idToken: str = Field(min_length=20)
+
+
 class AuthResponse(BaseModel):
     """JWT access token plus authenticated user profile payload."""
 

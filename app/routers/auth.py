@@ -6,6 +6,8 @@ import secrets
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from google.auth.transport import requests as google_requests
+from google.oauth2 import id_token as google_id_token
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -29,6 +31,7 @@ from app.schemas.schemas import (
     ChangePasswordRequest,
     ForgotPasswordRequest,
     ForgotPasswordResponse,
+    GoogleAuthRequest,
     LoginRequest,
     MessageResponse,
     RegisterRequest,
@@ -141,6 +144,66 @@ def login_user(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password.",
         )
+
+    token = create_access_token(user.id, user.email)
+    return AuthResponse(
+        accessToken=token,
+        user=_build_profile_response(user),
+    )
+
+
+@router.post("/google", response_model=AuthResponse)
+def google_auth(
+    payload: GoogleAuthRequest,
+    db: Session = Depends(get_db),
+) -> AuthResponse:
+    """Verify a Google Identity Services ID token and sign in or auto-register the user."""
+    if not settings.google_client_id:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Google Sign-In is not configured on the server.",
+        )
+
+    try:
+        id_info = google_id_token.verify_oauth2_token(
+            payload.idToken,
+            google_requests.Request(),
+            settings.google_client_id,
+        )
+    except ValueError as exc:
+        logger.warning("Invalid Google ID token: %s", exc)
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired Google credential.",
+        ) from exc
+
+    if not id_info.get("email_verified"):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Google account email is not verified.",
+        )
+
+    normalized_email = str(id_info.get("email", "")).strip().lower()
+    if not normalized_email:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Google account did not return an email address.",
+        )
+
+    user = db.query(User).filter(User.email == normalized_email).first()
+    if not user:
+        raw_name = str(id_info.get("name") or normalized_email.split("@")[0]).strip()
+        clean_name = raw_name[:100] if len(raw_name) >= 2 else "SmartRecipe User"
+        # Generate an unguessable random password hash for Google-provisioned accounts
+        user = User(
+            name=clean_name,
+            email=normalized_email,
+            password_hash=hash_password(secrets.token_urlsafe(32)),
+            preferred_lang="tr",
+        )
+        db.add(user)
+        db.commit()
+        db.refresh(user)
 
     token = create_access_token(user.id, user.email)
     return AuthResponse(
