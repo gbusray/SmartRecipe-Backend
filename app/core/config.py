@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import List, Literal, Optional
 
 try:
     from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -11,6 +11,9 @@ except ImportError:  # pragma: no cover - fallback for pydantic v1
 class Settings(BaseSettings):
     """Centralized application settings loaded from the .env file."""
 
+    # Runtime environment ('development' or 'production')
+    app_env: Literal["development", "production"] = "development"
+
     # Database connection string
     database_url: str
 
@@ -19,8 +22,10 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 1440
 
-    # Angular frontend origin for CORS
+    # Allowed Angular frontend origins for CORS (single legacy var + comma-separated list)
+    # Note: root domain gbusray.com / www.gbusray.com is reserved for personal website.
     frontend_origin: str = "http://localhost:4200"
+    cors_origins: str = "http://localhost:4200,https://smartrecipe.gbusray.com"
 
     # Google Gemini LLM configuration
     gemini_api_key: Optional[str] = None
@@ -28,6 +33,21 @@ class Settings(BaseSettings):
     gemini_temperature: float = 0.2
     gemini_thinking_level: str = "low"
     gemini_timeout_seconds: int = 30
+
+    @property
+    def is_production(self) -> bool:
+        return self.app_env == "production"
+
+    @property
+    def allowed_origins(self) -> List[str]:
+        """Merge frontend_origin and comma-separated cors_origins without duplicates."""
+        raw_items = [self.frontend_origin, *self.cors_origins.split(",")]
+        cleaned: List[str] = []
+        for item in raw_items:
+            origin = item.strip().rstrip("/")
+            if origin and origin not in cleaned:
+                cleaned.append(origin)
+        return cleaned
 
     if SettingsConfigDict is dict:
         class Config:
@@ -38,7 +58,7 @@ class Settings(BaseSettings):
         model_config = SettingsConfigDict(
             env_file=".env",
             env_file_encoding="utf-8",
-            extra="ignore",  # Ignores POSTGRES_* Docker-only variables in .env
+            extra = "ignore",  # Ignores POSTGRES_* Docker-only variables in .env
         )
 
 

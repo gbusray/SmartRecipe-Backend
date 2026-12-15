@@ -16,8 +16,12 @@ env/
 *.pt
 *.onnx
 
-# Database Local Volumes
+# Database Local Volumes & Backups (NEVER commit DB dumps or TLS keys!)
 postgres_data/
+backups/
+*.dump
+*.sql.gz
+deploy/certs/
 
 # macOS & IDE
 .DS_Store

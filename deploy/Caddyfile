@@ -1,0 +1,21 @@
+api.smartrecipe.gbusray.com {
+    # 15-year free Cloudflare Origin Certificate (Cloudflare SSL/TLS -> Full Strict)
+    tls /etc/caddy/certs/origin.pem /etc/caddy/certs/origin.key
+
+    encode gzip zstd
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    # Allow meal photo uploads while preventing abusive payload sizes
+    request_body {
+        max_size 10MB
+    }
+
+    reverse_proxy api:8000
+}

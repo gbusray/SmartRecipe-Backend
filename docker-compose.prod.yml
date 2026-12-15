@@ -1,0 +1,114 @@
+# ============================================================================
+# PROJECT: SmartRecipeAssistant — Production / Portable Docker Compose
+# USAGE:
+#   GCP Compute Engine (e2-medium) / VPS with Caddy HTTPS:
+#     docker compose -f docker-compose.prod.yml --profile vm up -d --build
+#
+#   Mac mini / Home Server with Cloudflare Tunnel (no inbound ports needed):
+#     docker compose -f docker-compose.prod.yml --profile tunnel up -d --build
+#
+# IMPORTANT:
+#   NEVER run `docker compose down -v` or `docker volume rm` — that deletes PostgreSQL data!
+# ============================================================================
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: smartrecipe_postgres
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    # Security: port 5432 is NEVER exposed to the host/public internet
+    expose:
+      - "5432"
+    volumes:
+      - smartrecipe_pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - smartrecipe_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smartrecipe_api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      APP_ENV: ${APP_ENV:-production}
+    expose:
+      - "8000"
+    volumes:
+      # Mount EfficientNet-B1 checkpoint read-only so weights stay outside the image
+      - ./app/models/efficientnet_b1_food101.pth:/app/app/models/efficientnet_b1_food101.pth:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - smartrecipe_internal
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+  # Profile 1: GCP VM / VPS reverse proxy with Cloudflare Origin SSL (Full Strict)
+  caddy:
+    image: caddy:2-alpine
+    container_name: smartrecipe_caddy
+    restart: unless-stopped
+    profiles: ["vm"]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./deploy/certs:/etc/caddy/certs:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - smartrecipe_internal
+
+  # Profile 2: Mac mini / CGNAT portability via Cloudflare Tunnel (zero exposed ports)
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: smartrecipe_tunnel
+    restart: unless-stopped
+    profiles: ["tunnel"]
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - smartrecipe_internal
+
+networks:
+  smartrecipe_internal:
+    driver: bridge
+
+volumes:
+  smartrecipe_pgdata:
+  caddy_data:
+  caddy_config:

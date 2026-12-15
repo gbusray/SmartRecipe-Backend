@@ -138,15 +138,18 @@ app = FastAPI(
     description="Backend API integrating EfficientNet-B1 CNN inference, LLM dietary adaptation, and PostgreSQL.",
     version="1.0.0",
     lifespan=lifespan,
+    docs_url=None if settings.is_production else "/docs",
+    redoc_url=None if settings.is_production else "/redoc",
+    openapi_url=None if settings.is_production else "/openapi.json",
 )
 
-# Allow Angular frontend (localhost:4200) to communicate with FastAPI
+# Allow configured Angular origins (local dev + Cloudflare Pages custom domains)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_origin],
+    allow_origins=settings.allowed_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept", "Accept-Language"],
 )
 
 app.include_router(auth.router)

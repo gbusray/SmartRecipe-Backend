@@ -8,6 +8,7 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.database import get_db
 from app.core.security import (
     create_access_token,
@@ -213,7 +214,7 @@ def forgot_password(
     return ForgotPasswordResponse(
         message="Password reset code generated.",
         expiresInMinutes=RESET_CODE_TTL_MINUTES,
-        devResetCode=reset_code,
+        devResetCode=None if settings.is_production else reset_code,
     )
 
 
