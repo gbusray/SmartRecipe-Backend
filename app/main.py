@@ -121,6 +121,12 @@ async def lifespan(app: FastAPI):
             custom_scope_path = Path("db/init/08_scope_custom_restrictions_per_user.sql")
             if custom_scope_path.exists():
                 conn.execute(text(custom_scope_path.read_text(encoding="utf-8")))
+            home_legends_path = Path("db/init/09_add_home_legends_recipe_type.sql")
+            if home_legends_path.exists():
+                conn.execute(text(home_legends_path.read_text(encoding="utf-8")))
+            home_legends_seed_path = Path("db/init/10_home_legends_recipes_catalog.sql")
+            if home_legends_seed_path.exists():
+                conn.execute(text(home_legends_seed_path.read_text(encoding="utf-8")))
     except Exception as exc:
         logger.warning("Skipped startup schema/lookup check: %s", exc)
 

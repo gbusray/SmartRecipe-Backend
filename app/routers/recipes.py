@@ -48,7 +48,7 @@ def _to_saved_recipe_response(saved: UserSavedRecipe) -> SavedRecipeResponse:
 def list_recipes(
     recipe_type: Optional[str] = Query(
         default=None,
-        description="Optional filter: 'granny' or 'classic'",
+        description="Optional filter: 'granny', 'home_legends', or 'classic'",
     ),
     db: Session = Depends(get_db),
 ) -> List[RecipeResponse]:
@@ -57,10 +57,10 @@ def list_recipes(
 
     if recipe_type:
         normalized_type = recipe_type.strip().lower()
-        if normalized_type not in {"granny", "classic"}:
+        if normalized_type not in {"granny", "classic", "home_legends"}:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Invalid recipe_type. Must be 'granny' or 'classic'.",
+                detail="Invalid recipe_type. Must be 'granny', 'home_legends', or 'classic'.",
             )
         query = query.filter(Recipe.recipe_type == normalized_type)
 

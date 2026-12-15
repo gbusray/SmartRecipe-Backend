@@ -85,7 +85,7 @@ VALUES (
     'classic_burger_bun_009',
     'RECIPES.CLASSIC_BURGER_BUN',
     'classic',
-    'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&q=80&w=800',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMJZ2EmGifBw_zTVV8-LzxAvRCqflK-_BlVvLsuAA7buMvJmEO6wdxh9su&s=10',
     ARRAY['RECIPES.TAGS.CLASSIC', 'RECIPES.TAGS.BREAD', 'RECIPES.TAGS.CONTAINS_GLUTEN', 'RECIPES.TAGS.CONTAINS_DAIRY', 'RECIPES.TAGS.CONTAINS_EGG', 'RECIPES.TAGS.CONTAINS_SESAME'],
     ARRAY['gluten_free', 'dairy_free', 'no_egg', 'no_sesame'],
     '{

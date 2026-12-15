@@ -47,7 +47,7 @@ CREATE TABLE user_restrictions (
 CREATE TABLE recipes (
     id VARCHAR(64) PRIMARY KEY,
     title_key VARCHAR(100) NOT NULL,
-    recipe_type VARCHAR(20) NOT NULL CHECK (recipe_type IN ('granny', 'classic')),
+    recipe_type VARCHAR(20) NOT NULL CHECK (recipe_type IN ('granny', 'classic', 'home_legends')),
     image_url TEXT NOT NULL,
     tag_keys TEXT[] NOT NULL DEFAULT '{}',
     conflicting_allergens TEXT[] DEFAULT '{}',
