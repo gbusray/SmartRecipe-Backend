@@ -13,6 +13,7 @@ class UserProfileResponse(BaseModel):
     id: UUID
     name: str
     email: EmailStr
+    avatarUrl: Optional[str] = None
     activeAllergens: List[str]
 
 

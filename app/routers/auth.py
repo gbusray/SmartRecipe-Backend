@@ -51,6 +51,7 @@ def _build_profile_response(user: User) -> UserProfileResponse:
         id=user.id,
         name=user.name,
         email=user.email,
+        avatarUrl=user.avatar_url,
         activeAllergens=[item.restriction_code for item in user.restrictions],
     )
 
@@ -190,6 +191,7 @@ def google_auth(
             detail="Google account did not return an email address.",
         )
 
+    picture_url = str(id_info.get("picture") or "").strip() or None
     user = db.query(User).filter(User.email == normalized_email).first()
     if not user:
         raw_name = str(id_info.get("name") or normalized_email.split("@")[0]).strip()
@@ -199,9 +201,14 @@ def google_auth(
             name=clean_name,
             email=normalized_email,
             password_hash=hash_password(secrets.token_urlsafe(32)),
+            avatar_url=picture_url,
             preferred_lang="tr",
         )
         db.add(user)
+        db.commit()
+        db.refresh(user)
+    elif picture_url and user.avatar_url != picture_url:
+        user.avatar_url = picture_url
         db.commit()
         db.refresh(user)
 
