@@ -1,4 +1,4 @@
-api.smartrecipe.gbusray.com {
+smartrecipe-api.gbusray.com {
     # 15-year free Cloudflare Origin Certificate (Cloudflare SSL/TLS -> Full Strict)
     tls /etc/caddy/certs/origin.pem /etc/caddy/certs/origin.key
 
