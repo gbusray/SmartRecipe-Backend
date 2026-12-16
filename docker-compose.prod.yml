@@ -54,8 +54,8 @@ services:
     expose:
       - "8000"
     volumes:
-      # Mount EfficientNet-B1 checkpoint read-only so weights stay outside the image
-      - ./app/models/efficientnet_b1_food101.pth:/app/app/models/efficientnet_b1_food101.pth:ro
+      # Mount CNN weight checkpoints read-only at /app/models (scanned alongside /app/app/models)
+      - ./app/models:/app/models:ro
     depends_on:
       db:
         condition: service_healthy
