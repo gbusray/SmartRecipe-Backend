@@ -235,11 +235,17 @@ def add_chat_message(
         )
 
     cnn_metadata = payload.cnnMetadata
-    classifier = getattr(request.app.state, "food_classifier", None)
+    classifier = getattr(request.app.state, "cnn_registry", None) or getattr(
+        request.app.state, "food_classifier", None
+    )
 
     if normalized_sender == "user" and payload.imageUrl and classifier is not None:
         try:
-            cnn_metadata = classifier.predict_from_source(payload.imageUrl)
+            preferred_cnn_model = (payload.preferences or {}).get("cnnModel")
+            cnn_metadata = classifier.predict_from_source(
+                payload.imageUrl,
+                model_id=preferred_cnn_model,
+            )
         except Exception as exc:
             logger.warning("CNN food classification failed; continuing without CNN metadata: %s", exc)
 

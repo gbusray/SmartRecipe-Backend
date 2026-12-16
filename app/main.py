@@ -10,8 +10,8 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.database import engine, get_db
 from app.core.security import hash_password
-from app.routers import auth, chat, recipes, users
-from app.services.cnn_service import EfficientNetFoodClassifier
+from app.routers import auth, chat, cnn, recipes, users
+from app.services.cnn_service import FoodCNNRegistry
 
 logger = logging.getLogger(__name__)
 
@@ -42,26 +42,19 @@ FOOD_101_CLASSES: list[str] = [
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Load the fine-tuned EfficientNet-B1 model once on application startup."""
-    candidate_paths = [
-        Path("app/models/efficientnet_b1_food101.pth"),
-        Path("models/efficientnet_b1_food101.pth"),
-    ]
-    weights_path = next((p for p in candidate_paths if p.exists()), candidate_paths[0])
-    app.state.food_classifier = None
+    """Initialize the multi-model Food-101 CNN registry once on application startup."""
+    registry = FoodCNNRegistry(
+        models_dir=[Path("app/models"), Path("models")],
+        class_names=FOOD_101_CLASSES,
+    )
+    app.state.cnn_registry = registry
+    app.state.food_classifier = registry
 
-    if weights_path.exists():
-        try:
-            app.state.food_classifier = EfficientNetFoodClassifier(
-                weights_path=weights_path,
-                class_names=FOOD_101_CLASSES,
-                image_size=240,
-            )
-            logger.info("Loaded EfficientNet-B1 checkpoint from %s", weights_path)
-        except Exception as exc:
-            logger.exception("Failed to load EfficientNet-B1 checkpoint: %s", exc)
+    available = [m["id"] for m in registry.list_models() if m["available"]]
+    if available:
+        logger.info("CNN registry ready with checkpoints: %s", ", ".join(available))
     else:
-        logger.warning("EfficientNet-B1 weights not found at %s; running in stub mode", weights_path)
+        logger.warning("No Food-101 CNN checkpoints found; running without CNN classification")
 
     # Ensure existing PostgreSQL volumes receive Phase 1 schema & lookup updates idempotently
     try:
@@ -162,6 +155,7 @@ app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(recipes.router)
 app.include_router(chat.router)
+app.include_router(cnn.router)
 
 @app.get("/", tags=["System"])
 def root() -> dict:
@@ -176,10 +170,16 @@ def health_check(db: Session = Depends(get_db)) -> dict:
     """Verifies API responsiveness and active PostgreSQL connection."""
     try:
         db.execute(text("SELECT 1"))
+        available_models = [
+            m["id"]
+            for m in app.state.cnn_registry.list_models()
+            if m["available"]
+        ]
         return {
             "status": "healthy",
             "database": "connected",
-            "model_loaded": app.state.food_classifier is not None,
+            "model_loaded": len(available_models) > 0,
+            "available_models": available_models,
             "llm_configured": bool(settings.gemini_api_key),
             "llm_model": settings.gemini_model,
             "service": "SmartRecipeAssistant API",
