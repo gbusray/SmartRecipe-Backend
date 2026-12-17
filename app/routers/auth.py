@@ -19,6 +19,7 @@ from app.core.security import (
     verify_password,
 )
 from app.routers.users import get_or_create_user_custom_restriction
+from app.services.email_service import send_password_reset_email
 from app.models.models import (
     DietaryRestriction,
     PasswordResetToken,
@@ -286,10 +287,29 @@ def forgot_password(
 
     logger.info("Issued password reset code for %s (expires in %d min)", normalized_email, RESET_CODE_TTL_MINUTES)
 
+    if settings.is_smtp_configured:
+        try:
+            send_password_reset_email(
+                to_email=normalized_email,
+                reset_code=reset_code,
+                expires_in_minutes=RESET_CODE_TTL_MINUTES,
+            )
+        except Exception as exc:
+            logger.exception("Failed to send password reset email to %s: %s", normalized_email, exc)
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail="Could not send reset email right now. Please try again shortly.",
+            ) from exc
+    elif settings.is_production:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Email delivery is not configured yet. Please sign in with Google.",
+        )
+
     return ForgotPasswordResponse(
-        message="Password reset code generated.",
+        message="Password reset code sent.",
         expiresInMinutes=RESET_CODE_TTL_MINUTES,
-        devResetCode=None if settings.is_production else reset_code,
+        devResetCode=None if (settings.is_production or settings.is_smtp_configured) else reset_code,
     )
 
 

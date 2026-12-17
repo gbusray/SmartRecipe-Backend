@@ -35,6 +35,18 @@ class Settings(BaseSettings):
     gemini_thinking_level: str = "low"
     gemini_timeout_seconds: int = 30
 
+    # Optional SMTP email delivery (e.g., Gmail App Password or Resend SMTP)
+    smtp_host: Optional[str] = None
+    smtp_port: int = 587
+    smtp_username: Optional[str] = None
+    smtp_password: Optional[str] = None
+    smtp_from_email: Optional[str] = None
+    smtp_use_tls: bool = True
+
+    @property
+    def is_smtp_configured(self) -> bool:
+        return bool(self.smtp_host and self.smtp_username and self.smtp_password)
+
     @property
     def is_production(self) -> bool:
         return self.app_env == "production"
