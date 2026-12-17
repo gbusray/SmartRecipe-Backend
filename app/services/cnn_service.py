@@ -29,14 +29,6 @@ class CnnModelSpec:
 
 CNN_MODEL_SPECS: tuple[CnnModelSpec, ...] = (
     CnnModelSpec(
-        model_id="resnet50",
-        display_name="ResNet-50",
-        weight_filenames=("resnet50_finetuned_70ep.pth", "resnet50_food101.pth"),
-        image_size=224,
-        head_type="fc",
-        builder=models.resnet50,
-    ),
-    CnnModelSpec(
         model_id="efficientnetb1",
         display_name="EfficientNet-B1",
         weight_filenames=("efficientnetb1_finetuned_70ep.pth", "efficientnet_b1_food101.pth"),
@@ -51,6 +43,14 @@ CNN_MODEL_SPECS: tuple[CnnModelSpec, ...] = (
         image_size=224,
         head_type="classifier_3",
         builder=models.mobilenet_v3_large,
+    ),
+    CnnModelSpec(
+        model_id="resnet50",
+        display_name="ResNet-50",
+        weight_filenames=("resnet50_finetuned_70ep.pth", "resnet50_food101.pth"),
+        image_size=224,
+        head_type="fc",
+        builder=models.resnet50,
     ),
     CnnModelSpec(
         model_id="densenet121",
