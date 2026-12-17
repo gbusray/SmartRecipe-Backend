@@ -52,6 +52,7 @@ def _build_profile_response(user: User) -> UserProfileResponse:
         name=user.name,
         email=user.email,
         avatarUrl=user.avatar_url,
+        hasPassword=bool(user.has_password),
         activeAllergens=[item.restriction_code for item in user.restrictions],
     )
 
@@ -201,6 +202,7 @@ def google_auth(
             name=clean_name,
             email=normalized_email,
             password_hash=hash_password(secrets.token_urlsafe(32)),
+            has_password=False,
             avatar_url=picture_url,
             preferred_lang="tr",
         )
@@ -225,20 +227,23 @@ def change_password(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> MessageResponse:
-    """Allow an authenticated user to change their password after verifying the current one."""
-    if not verify_password(payload.currentPassword, current_user.password_hash):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Current password is incorrect.",
-        )
-
-    if payload.newPassword == payload.currentPassword:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="New password must be different from the current password.",
-        )
+    """Allow an authenticated user to create (for Google-only accounts) or change their password."""
+    if current_user.has_password:
+        if not payload.currentPassword or not verify_password(
+            payload.currentPassword, current_user.password_hash
+        ):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Current password is incorrect.",
+            )
+        if payload.newPassword == payload.currentPassword:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="New password must be different from the current password.",
+            )
 
     current_user.password_hash = hash_password(payload.newPassword)
+    current_user.has_password = True
     current_user.updated_at = utc_now()
     db.commit()
 
@@ -322,6 +327,7 @@ def reset_password(
         )
 
     user.password_hash = hash_password(payload.newPassword)
+    user.has_password = True
     user.updated_at = now
     latest_token.used_at = now
     db.commit()

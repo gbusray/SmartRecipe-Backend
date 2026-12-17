@@ -67,6 +67,12 @@ async def lifespan(app: FastAPI):
             )
             conn.execute(
                 text(
+                    "ALTER TABLE users "
+                    "ADD COLUMN IF NOT EXISTS has_password BOOLEAN NOT NULL DEFAULT TRUE"
+                )
+            )
+            conn.execute(
+                text(
                     "ALTER TABLE chat_messages "
                     "ADD COLUMN IF NOT EXISTS adaptation_data JSONB"
                 )

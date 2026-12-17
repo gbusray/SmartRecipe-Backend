@@ -28,6 +28,7 @@ def _build_profile_response(user: User) -> UserProfileResponse:
         name=user.name,
         email=user.email,
         avatarUrl=user.avatar_url,
+        hasPassword=bool(user.has_password),
         activeAllergens=active_allergens,
     )
 

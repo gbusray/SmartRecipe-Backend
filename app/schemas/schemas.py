@@ -14,6 +14,7 @@ class UserProfileResponse(BaseModel):
     name: str
     email: EmailStr
     avatarUrl: Optional[str] = None
+    hasPassword: bool = True
     activeAllergens: List[str]
 
 
@@ -56,9 +57,9 @@ class UpdateProfileRequest(BaseModel):
 
 
 class ChangePasswordRequest(BaseModel):
-    """Request schema for authenticated password change inside Profile settings."""
+    """Request schema for authenticated password change or initial creation inside Profile settings."""
 
-    currentPassword: str = Field(min_length=1, max_length=128)
+    currentPassword: Optional[str] = Field(default=None, max_length=128)
     newPassword: str = Field(min_length=6, max_length=128)
 
 
