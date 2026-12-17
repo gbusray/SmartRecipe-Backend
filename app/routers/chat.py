@@ -241,7 +241,11 @@ def add_chat_message(
 
     if normalized_sender == "user" and payload.imageUrl and classifier is not None:
         try:
-            preferred_cnn_model = (payload.preferences or {}).get("cnnModel")
+            preferred_cnn_model = (
+                payload.preferences.get("cnnModel")
+                if isinstance(payload.preferences, dict)
+                else getattr(payload.preferences, "cnnModel", None)
+            )
             cnn_metadata = classifier.predict_from_source(
                 payload.imageUrl,
                 model_id=preferred_cnn_model,

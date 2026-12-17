@@ -151,6 +151,7 @@ class ChatPreferences(BaseModel):
 
     appliance: Literal["standard", "thermomix", "airfryer"] = "standard"
     servings: Optional[int] = Field(default=None, ge=1, le=20)
+    cnnModel: Optional[str] = None
 
 
 class AllergenAlert(BaseModel):
