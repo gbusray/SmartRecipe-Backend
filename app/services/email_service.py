@@ -49,10 +49,11 @@ def send_password_reset_email(
         subtype="html",
     )
 
-    host = str(settings.smtp_host)
+    host = str(settings.smtp_host).strip()
     port = int(settings.smtp_port)
-    username = str(settings.smtp_username)
-    password = str(settings.smtp_password)
+    username = str(settings.smtp_username).strip()
+    # Strip spaces in case a 16-char Gmail App Password was pasted with spaces
+    password = str(settings.smtp_password).replace(" ", "").strip()
 
     if port == 465:
         with smtplib.SMTP_SSL(host, port, timeout=15) as server:
