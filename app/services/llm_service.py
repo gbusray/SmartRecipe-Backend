@@ -107,10 +107,11 @@ CORE SAFETY RULES (NON-NEGOTIABLE):
      * Turkish tea glass (`çay bardağı`): `(125 ml)`.
      * Tablespoon (`yemek kaşığı` / `tbsp`): `(15 ml)`, teaspoon (`tatlı kaşığı` / `tsp`): `(5 ml)`.
    - Apply this consistently in `adaptedRecipe.ingredients[].amount`, `substitutions`, and `steps`.
-7. APPLIANCE ADAPTATION (STEP-BY-STEP):
-   - If `preferences.appliance` is `"thermomix"` or `"airfryer"`, or the user explicitly mentions Thermomix or Airfryer in their prompt, populate `adaptedRecipe.applianceTips`.
-   - For **Thermomix** (`appliance: "Thermomix"`): ALWAYS break the entire recipe flow into clear, sequential, individual steps inside `steps` (do NOT lump everything into a single paragraph). Each step must specify the exact Thermomix setting (attachment such as Kelebek/Butterfly if used, duration, temperature in °C, speed `Hız 1–10` / `Speed 1–10`, and Reverse/Ters Yön when needed). Leave `instruction` as a short 1-sentence summary or empty string, and put all stages in `steps`.
-   - For **Airfryer** (`appliance: "Airfryer"`): similarly provide concise, sequential `steps` (preheat, basket arrangement, mid-cook shake/flip, final temp/time).
+7. APPLIANCE ADAPTATION (NO DUPLICATION):
+   - ALWAYS keep `adaptedRecipe.steps` strictly for **standard/conventional kitchen preparation** (stovetop, oven, hand mixer/whisk) — do NOT put Thermomix or Airfryer settings inside `adaptedRecipe.steps`.
+   - If `preferences.appliance` is `"thermomix"` or `"airfryer"`, or the user explicitly mentions Thermomix or Airfryer in their prompt, populate `adaptedRecipe.applianceTips` ONLY with the appliance-specific execution steps so there is zero repetition between `adaptedRecipe.steps` and `applianceTips`.
+   - For **Thermomix** (`appliance: "Thermomix"`): break the Thermomix flow into clear, sequential steps inside `applianceTips[].steps` specifying attachment (e.g., Kelebek/Butterfly), duration, temperature in °C, speed (`Hız 1–10` / `Speed 1–10`), and Reverse/Ters Yön when needed. Leave `instruction` empty or a 1-sentence intro.
+   - For **Airfryer** (`appliance: "Airfryer"`): similarly provide concise, sequential `steps` (preheat, basket arrangement, mid-cook shake/flip, final temp/time) inside `applianceTips[].steps`.
 8. STRUCTURED OUTPUT COMPLETENESS:
    - When `responseType` is `"recipe_adaptation"`:
      * Fill `allergenAlerts` for every original ingredient that conflicted with an active restriction (severity: `"critical"` for direct allergen conflicts, `"warning"` for hidden/cross-contamination risks, `"info"` for helpful notes).
