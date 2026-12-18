@@ -58,6 +58,12 @@ VALUES (
                 "title_key": "RECIPES.MAYONES",
                 "subtitle_tr": "Tarifte kullanılan ev yapımı mayonez tarifi",
                 "subtitle_en": "Homemade mayonnaise recipe used in this dish"
+            },
+            {
+                "id": "granny_sebzeli_mayonez_001",
+                "title_key": "RECIPES.SEBZELI_MAYONEZ",
+                "subtitle_tr": "Balığın altına serilen Rus salatası tarifi",
+                "subtitle_en": "Russian salad base served beneath the fish"
             }
         ],
         "source_note_tr": "Adeviye Çevik’in (büyükanneannemin) el yazısı tarif defterinden aslı korunarak aktarılmıştır.",
