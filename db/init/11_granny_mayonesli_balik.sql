@@ -52,6 +52,14 @@ VALUES (
             "Spread mayonnaise over the top with a knife or pipe it through a fluted nozzle to coat evenly.",
             "Garnish the sides with finely shredded green lettuce and chopped hard-boiled egg, then decorate the top to taste with beet, carrot, peas, gherkins, and olives."
         ],
+        "related_recipes": [
+            {
+                "id": "granny_mayones_001",
+                "title_key": "RECIPES.MAYONES",
+                "subtitle_tr": "Tarifte kullanılan ev yapımı mayonez tarifi",
+                "subtitle_en": "Homemade mayonnaise recipe used in this dish"
+            }
+        ],
         "source_note_tr": "Adeviye Çevik’in (büyükanneannemin) el yazısı tarif defterinden aslı korunarak aktarılmıştır.",
         "source_note_en": "Preserved verbatim from great-grandma Adeviye Çevik’s handwritten recipe notebook."
     }'::jsonb
