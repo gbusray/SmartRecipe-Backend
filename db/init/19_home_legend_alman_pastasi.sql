@@ -10,7 +10,7 @@ VALUES (
     'home_legend_alman_pastasi_001',
     'RECIPES.HOME_ALMAN_PASTASI',
     'home_legends',
-    'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&q=80&w=800',
+    'https://www.ardaninmutfagi.com/wp-content/uploads/2019/09/alman-pastasi-d2.jpg',
     ARRAY['RECIPES.TAGS.HOME_LEGENDS', 'RECIPES.TAGS.DESSERT', 'RECIPES.TAGS.CONTAINS_GLUTEN', 'RECIPES.TAGS.CONTAINS_DAIRY', 'RECIPES.TAGS.CONTAINS_EGG'],
     ARRAY['no_gluten', 'no_wheat', 'no_dairy', 'no_egg'],
     '{

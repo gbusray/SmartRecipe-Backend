@@ -10,7 +10,7 @@ VALUES (
     'home_legend_kalburabasti_001',
     'RECIPES.HOME_KALBURABASTI',
     'home_legends',
-    '/images/recipes/kalburabasti.jpg',
+    'https://www.trakyagezi.com/wp-content/uploads/2016/08/KalburaBastıTatlısı.jpg',
     ARRAY['RECIPES.TAGS.HOME_LEGENDS', 'RECIPES.TAGS.DESSERT', 'RECIPES.TAGS.CONTAINS_GLUTEN', 'RECIPES.TAGS.CONTAINS_DAIRY'],
     ARRAY['no_gluten', 'no_wheat', 'no_dairy', 'no_walnut'],
     '{
