@@ -10,7 +10,7 @@ VALUES (
     'home_legend_ekmek_kadayifi_001',
     'RECIPES.HOME_EKMEK_KADAYIFI',
     'home_legends',
-    '/images/recipes/ekmek-kadayifi.jpg',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFIZeJXMUHVkO_mSgBIy3qnPQg3nXZHnNc8_OPPx5WSw&s=10',
     ARRAY['RECIPES.TAGS.HOME_LEGENDS', 'RECIPES.TAGS.DESSERT', 'RECIPES.TAGS.CONTAINS_GLUTEN'],
     ARRAY['no_gluten', 'no_wheat'],
     '{
