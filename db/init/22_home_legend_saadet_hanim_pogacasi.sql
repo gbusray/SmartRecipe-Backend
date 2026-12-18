@@ -10,7 +10,7 @@ VALUES (
     'home_legend_saadet_hanim_pogacasi_001',
     'RECIPES.HOME_SAADET_HANIM_POGACASI',
     'home_legends',
-    '/images/recipes/saadet-hanim-pogacasi.jpg',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUe1tKYKuEg3IvuQxqnOinIgkdx8E7goQtv70XT3Ox_z9kaud5D_dCFSbA&s=10',
     ARRAY['RECIPES.TAGS.HOME_LEGENDS', 'RECIPES.TAGS.BREAD', 'RECIPES.TAGS.CONTAINS_GLUTEN', 'RECIPES.TAGS.CONTAINS_DAIRY', 'RECIPES.TAGS.CONTAINS_EGG'],
     ARRAY['no_egg', 'no_dairy', 'no_gluten', 'no_wheat'],
     '{
