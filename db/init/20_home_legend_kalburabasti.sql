@@ -12,7 +12,7 @@ VALUES (
     'home_legends',
     'https://www.trakyagezi.com/wp-content/uploads/2016/08/KalburaBastıTatlısı.jpg',
     ARRAY['RECIPES.TAGS.HOME_LEGENDS', 'RECIPES.TAGS.DESSERT', 'RECIPES.TAGS.CONTAINS_GLUTEN', 'RECIPES.TAGS.CONTAINS_DAIRY'],
-    ARRAY['no_gluten', 'no_wheat', 'no_dairy', 'no_walnut'],
+    ARRAY['gluten_free', 'dairy_free', 'no_walnut'],
     '{
         "servings": 16,
         "prep_time_min": 60,
@@ -21,10 +21,10 @@ VALUES (
         "source_note_tr": "Home Legends aile ve ev mutfağından, Emine Yenge\u0027nin ceviz dolgulu, tam kıvamında kıyır kıyır Kalburabastı tarifi.",
         "source_note_en": "From the Home Legends family kitchen—Aunt Emine\u0027s beloved walnut-filled, crisp-yet-syrupy Kalburabastı pastry recipe.",
         "ingredients": [
-            {"item": "Un (hamur için)", "item_en": "All-purpose flour (for dough)", "amount": "6 su bardağı", "amount_en": "6 cups", "allergen_flag": "no_gluten"},
+            {"item": "Un (hamur için)", "item_en": "All-purpose flour (for dough)", "amount": "6 su bardağı", "amount_en": "6 cups", "allergen_flag": "gluten_free"},
             {"item": "Sıvı yağ (hamur için)", "item_en": "Vegetable oil (for dough)", "amount": "2 su bardağı", "amount_en": "2 cups", "allergen_flag": null},
-            {"item": "Süt (hamur için)", "item_en": "Milk (for dough)", "amount": "1 su bardağı", "amount_en": "1 cup", "allergen_flag": "no_dairy"},
-            {"item": "İrmik (hamur için)", "item_en": "Semolina (for dough)", "amount": "3 yemek kaşığı", "amount_en": "3 tbsp", "allergen_flag": "no_gluten"},
+            {"item": "Süt (hamur için)", "item_en": "Milk (for dough)", "amount": "1 su bardağı", "amount_en": "1 cup", "allergen_flag": "dairy_free"},
+            {"item": "İrmik (hamur için)", "item_en": "Semolina (for dough)", "amount": "3 yemek kaşığı", "amount_en": "3 tbsp", "allergen_flag": "gluten_free"},
             {"item": "Kabartma tozu (hamur için)", "item_en": "Baking powder (for dough)", "amount": "2 paket", "amount_en": "2 packets (~20 g)", "allergen_flag": null},
             {"item": "Ceviz içi (iri kırılmış veya dövülmüş)", "item_en": "Walnut kernels (coarsely chopped)", "amount": "Yarım su bardağı", "amount_en": "1/2 cup", "allergen_flag": "no_walnut"},
             {"item": "Vanilya (hamur için)", "item_en": "Vanilla sugar (for dough)", "amount": "1 paket", "amount_en": "1 packet", "allergen_flag": null},

@@ -12,7 +12,7 @@ VALUES (
     'home_legends',
     '/images/recipes/saadet-hanim-tatlisi.jpg',
     ARRAY['RECIPES.TAGS.HOME_LEGENDS', 'RECIPES.TAGS.DESSERT', 'RECIPES.TAGS.CONTAINS_GLUTEN', 'RECIPES.TAGS.CONTAINS_DAIRY', 'RECIPES.TAGS.CONTAINS_EGG'],
-    ARRAY['no_dairy', 'no_egg', 'no_walnut', 'no_gluten', 'no_wheat'],
+    ARRAY['dairy_free', 'no_egg', 'no_walnut', 'gluten_free'],
     '{
         "servings": 16,
         "prep_time_min": 55,
@@ -21,13 +21,13 @@ VALUES (
         "source_note_tr": "Home Legends aile ve ev mutfağından, yoğurtlu ve cevizli hamuru tepside dilimlenerek pişirilen, ılık şerbetiyle buluşan Saadet Hanım\u0027ın Tatlısı tarifi.",
         "source_note_en": "From the Home Legends family kitchen—Mrs. Saadet\u0027s beloved yogurt-and-walnut tray pastry, sliced before baking and soaked while both cake and syrup are lukewarm.",
         "ingredients": [
-            {"item": "Margarin (eritilecek)", "item_en": "Margarine or butter (melted)", "amount": "250 gr", "amount_en": "250 g", "allergen_flag": "no_dairy"},
+            {"item": "Margarin (eritilecek)", "item_en": "Margarine or butter (melted)", "amount": "250 gr", "amount_en": "250 g", "allergen_flag": "dairy_free"},
             {"item": "Yumurta", "item_en": "Egg", "amount": "1 adet", "amount_en": "1", "allergen_flag": "no_egg"},
-            {"item": "Yoğurt", "item_en": "Yogurt", "amount": "1 yemek kaşığı", "amount_en": "1 tbsp", "allergen_flag": "no_dairy"},
+            {"item": "Yoğurt", "item_en": "Yogurt", "amount": "1 yemek kaşığı", "amount_en": "1 tbsp", "allergen_flag": "dairy_free"},
             {"item": "Ceviz içi", "item_en": "Walnut kernels", "amount": "1 su bardağı", "amount_en": "1 cup", "allergen_flag": "no_walnut"},
             {"item": "Kabartma tozu", "item_en": "Baking powder", "amount": "1 paket", "amount_en": "1 packet (~10 g)", "allergen_flag": null},
             {"item": "Vanilya", "item_en": "Vanilla sugar", "amount": "1 paket", "amount_en": "1 packet", "allergen_flag": null},
-            {"item": "Un", "item_en": "All-purpose flour", "amount": "Aldığı kadar", "amount_en": "As needed for soft dough", "allergen_flag": "no_gluten"},
+            {"item": "Un", "item_en": "All-purpose flour", "amount": "Aldığı kadar", "amount_en": "As needed for soft dough", "allergen_flag": "gluten_free"},
             {"item": "Toz şeker (şerbet için)", "item_en": "Granulated sugar (for syrup)", "amount": "1,5 su bardağı", "amount_en": "1.5 cups", "allergen_flag": null},
             {"item": "Su (şerbet için)", "item_en": "Water (for syrup)", "amount": "3 su bardağı", "amount_en": "3 cups", "allergen_flag": null}
         ],

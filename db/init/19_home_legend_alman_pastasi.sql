@@ -12,7 +12,7 @@ VALUES (
     'home_legends',
     'https://www.ardaninmutfagi.com/wp-content/uploads/2019/09/alman-pastasi-d2.jpg',
     ARRAY['RECIPES.TAGS.HOME_LEGENDS', 'RECIPES.TAGS.DESSERT', 'RECIPES.TAGS.CONTAINS_GLUTEN', 'RECIPES.TAGS.CONTAINS_DAIRY', 'RECIPES.TAGS.CONTAINS_EGG'],
-    ARRAY['no_gluten', 'no_wheat', 'no_dairy', 'no_egg'],
+    ARRAY['gluten_free', 'dairy_free', 'no_egg'],
     '{
         "servings": 10,
         "prep_time_min": 60,
@@ -23,15 +23,15 @@ VALUES (
         "ingredients": [
             {"item": "Yumurta (pandispanya için)", "item_en": "Eggs (for sponge cake)", "amount": "4 adet", "amount_en": "4", "allergen_flag": "no_egg"},
             {"item": "Toz şeker (pandispanya için)", "item_en": "Granulated sugar (for sponge cake)", "amount": "1 su bardağı", "amount_en": "1 cup", "allergen_flag": null},
-            {"item": "Un (pandispanya için)", "item_en": "All-purpose flour (for sponge cake)", "amount": "1 su bardağı", "amount_en": "1 cup", "allergen_flag": "no_gluten"},
+            {"item": "Un (pandispanya için)", "item_en": "All-purpose flour (for sponge cake)", "amount": "1 su bardağı", "amount_en": "1 cup", "allergen_flag": "gluten_free"},
             {"item": "Nişasta (pandispanya için)", "item_en": "Cornstarch / Starch (for sponge cake)", "amount": "1 su bardağı", "amount_en": "1 cup", "allergen_flag": null},
             {"item": "Kabartma tozu (isteğe bağlı, pandispanya için)", "item_en": "Baking powder (optional, for sponge cake)", "amount": "1 paket", "amount_en": "1 packet (~10 g)", "allergen_flag": null},
             {"item": "Vanilya (isteğe bağlı, pandispanya için)", "item_en": "Vanilla sugar (optional, for sponge cake)", "amount": "1 paket", "amount_en": "1 packet", "allergen_flag": null},
-            {"item": "Süt (krema için)", "item_en": "Milk (for pastry cream)", "amount": "500 ml (yarım litre)", "amount_en": "500 ml", "allergen_flag": "no_dairy"},
-            {"item": "Un (krema için)", "item_en": "Flour (for pastry cream)", "amount": "3 yemek kaşığı", "amount_en": "3 tbsp", "allergen_flag": "no_gluten"},
+            {"item": "Süt (krema için)", "item_en": "Milk (for pastry cream)", "amount": "500 ml (yarım litre)", "amount_en": "500 ml", "allergen_flag": "dairy_free"},
+            {"item": "Un (krema için)", "item_en": "Flour (for pastry cream)", "amount": "3 yemek kaşığı", "amount_en": "3 tbsp", "allergen_flag": "gluten_free"},
             {"item": "Toz şeker (krema için)", "item_en": "Granulated sugar (for pastry cream)", "amount": "2 yemek kaşığı", "amount_en": "2 tbsp", "allergen_flag": null},
             {"item": "Yumurta sarısı (krema için)", "item_en": "Egg yolk (for pastry cream)", "amount": "1 adet", "amount_en": "1", "allergen_flag": "no_egg"},
-            {"item": "Yağ / Tereyağı veya margarin (krema için, 1 paket)", "item_en": "Butter or margarine (for pastry cream)", "amount": "125 gr", "amount_en": "125 g", "allergen_flag": "no_dairy"},
+            {"item": "Yağ / Tereyağı veya margarin (krema için, 1 paket)", "item_en": "Butter or margarine (for pastry cream)", "amount": "125 gr", "amount_en": "125 g", "allergen_flag": "dairy_free"},
             {"item": "Limon rendesi (krema için)", "item_en": "Lemon zest (for pastry cream)", "amount": "1 adet", "amount_en": "Zest of 1 lemon", "allergen_flag": null},
             {"item": "Pudra şekeri (üzeri için, isteğe bağlı)", "item_en": "Powdered sugar (for dusting, optional)", "amount": "Üzeri için", "amount_en": "For dusting", "allergen_flag": null}
         ],

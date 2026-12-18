@@ -13,7 +13,7 @@ VALUES (
     'granny',
     '/images/recipes/cerkez-tavugu-adeviye.jpg',
     ARRAY['RECIPES.TAGS.GRANNY', 'RECIPES.TAGS.TRADITIONAL'],
-    ARRAY['no_walnut', 'no_gluten', 'no_wheat'],
+    ARRAY['no_walnut', 'gluten_free', 'no_poultry'],
     '{
         "servings": 6,
         "prep_time_min": 60,
@@ -23,9 +23,9 @@ VALUES (
         ],
         "original_notebook_text": "ÇERKEZ TAVUĞU\n\nMalzeme:\nbir tavuk\n300 gr. ceviz içi - 250 gr. bayat ekmek içi - 2 kahve kaşığı kırmızı biber - tuz - karabiber - maydanoz.\n\nYapılışı:\nTemizlenmiş ve yıkanmış tavuk üzerine çıkacak kadar su ile pişirilir soğudukdan sonra etleri kemiklerinden ayrılır üzerine tuz karabiber serpilir. Ceviz et makinesinden bir defa çekilir yumurta büyüklüğündeki bayat ekmek ıslatılıp cevize batırılır kırmızı biberde konduktan sonra 2-3 defa daha çekilir sızan yağları bir tabağa alınır kalan ekmek içi\u0027de ilave edilip cevize ilave edilip 4-5 defa çekilir. soğutulmuş tavuk suyu ilave edilerek karışmış yoğurt kıvamına gelince tabağa konan etlerin üzerine yayılarak dökülür. üzeri ceviz yağı ve maydanoz ile süslenir.",
         "ingredients": [
-            {"item": "Tavuk", "item_en": "Whole Chicken", "amount": "1 adet", "amount_en": "1 whole", "allergen_flag": null},
+            {"item": "Tavuk", "item_en": "Whole Chicken", "amount": "1 adet", "amount_en": "1 whole", "allergen_flag": "no_poultry"},
             {"item": "Ceviz içi", "item_en": "Walnut kernels", "amount": "300 gr", "amount_en": "300 g", "allergen_flag": "no_walnut"},
-            {"item": "Bayat ekmek içi", "item_en": "Stale bread crumbs (interior)", "amount": "250 gr", "amount_en": "250 g", "allergen_flag": "no_gluten"},
+            {"item": "Bayat ekmek içi", "item_en": "Stale bread crumbs (interior)", "amount": "250 gr", "amount_en": "250 g", "allergen_flag": "gluten_free"},
             {"item": "Kırmızı biber", "item_en": "Paprika / Red pepper", "amount": "2 kahve kaşığı", "amount_en": "2 tsp", "allergen_flag": null},
             {"item": "Tuz", "item_en": "Salt", "amount": "Yeterince", "amount_en": "To taste", "allergen_flag": null},
             {"item": "Karabiber", "item_en": "Black pepper", "amount": "Yeterince", "amount_en": "To taste", "allergen_flag": null},

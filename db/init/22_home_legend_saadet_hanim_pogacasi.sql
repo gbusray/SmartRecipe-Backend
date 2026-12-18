@@ -12,7 +12,7 @@ VALUES (
     'home_legends',
     'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUe1tKYKuEg3IvuQxqnOinIgkdx8E7goQtv70XT3Ox_z9kaud5D_dCFSbA&s=10',
     ARRAY['RECIPES.TAGS.HOME_LEGENDS', 'RECIPES.TAGS.BREAD', 'RECIPES.TAGS.CONTAINS_GLUTEN', 'RECIPES.TAGS.CONTAINS_DAIRY', 'RECIPES.TAGS.CONTAINS_EGG'],
-    ARRAY['no_egg', 'no_dairy', 'no_gluten', 'no_wheat'],
+    ARRAY['no_egg', 'dairy_free', 'gluten_free'],
     '{
         "servings": 12,
         "prep_time_min": 65,
@@ -23,13 +23,13 @@ VALUES (
         "ingredients": [
             {"item": "Yumurta (hamur için)", "item_en": "Eggs (for dough)", "amount": "2 adet", "amount_en": "2", "allergen_flag": "no_egg"},
             {"item": "Maya", "item_en": "Yeast", "amount": "1 paket", "amount_en": "1 packet", "allergen_flag": null},
-            {"item": "Süt", "item_en": "Milk", "amount": "2 su bardağı", "amount_en": "2 cups", "allergen_flag": "no_dairy"},
+            {"item": "Süt", "item_en": "Milk", "amount": "2 su bardağı", "amount_en": "2 cups", "allergen_flag": "dairy_free"},
             {"item": "Sıvı yağ", "item_en": "Vegetable oil", "amount": "1 çay bardağı", "amount_en": "1/2 cup (~100 ml)", "allergen_flag": null},
             {"item": "Toz şeker", "item_en": "Granulated sugar", "amount": "1 çay bardağı", "amount_en": "1/2 cup", "allergen_flag": null},
             {"item": "Su", "item_en": "Water", "amount": "1 çay bardağı", "amount_en": "1/2 cup (~100 ml)", "allergen_flag": null},
             {"item": "Tuz", "item_en": "Salt", "amount": "Yeterince", "amount_en": "To taste", "allergen_flag": null},
-            {"item": "Un", "item_en": "All-purpose flour", "amount": "Aldığı kadar", "amount_en": "As needed for soft dough", "allergen_flag": "no_gluten"},
-            {"item": "Margarin (aralarına sürmek için)", "item_en": "Margarine or butter (for layering)", "amount": "Yeterince (4 parçaya bölünür)", "amount_en": "Enough for 4 layers", "allergen_flag": "no_dairy"},
+            {"item": "Un", "item_en": "All-purpose flour", "amount": "Aldığı kadar", "amount_en": "As needed for soft dough", "allergen_flag": "gluten_free"},
+            {"item": "Margarin (aralarına sürmek için)", "item_en": "Margarine or butter (for layering)", "amount": "Yeterince (4 parçaya bölünür)", "amount_en": "Enough for 4 layers", "allergen_flag": "dairy_free"},
             {"item": "Yumurta (üzeri için)", "item_en": "Egg (for brushing on top)", "amount": "1 adet", "amount_en": "1", "allergen_flag": "no_egg"}
         ],
         "steps": [

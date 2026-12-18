@@ -13,7 +13,7 @@ VALUES (
     'granny',
     '/images/recipes/rule-kofte-adeviye.jpg',
     ARRAY['RECIPES.TAGS.GRANNY', 'RECIPES.TAGS.TRADITIONAL'],
-    ARRAY['no_egg', 'no_gluten', 'no_wheat', 'no_dairy'],
+    ARRAY['no_egg', 'gluten_free', 'dairy_free', 'no_red_meat'],
     '{
         "servings": 8,
         "prep_time_min": 75,
@@ -23,12 +23,12 @@ VALUES (
         ],
         "original_notebook_text": "RÜLE KÖFTE\n\nMalzeme:\n1,5 kg koyun kıyması - 50gr sadeyağ - 100gr ekmek içi - 6 yumurta - tuz - karabiber - 150 gr havuç - yarım kg patates - 250 gr yağ.\n\nYapılışı:\n100gr ekmek içi su ile ıslatarak sıkıştırılır ve kıymaya atılır beraber makineden çekilir veya elle iyice yuğrulur tuz karabiber 2 bütün yumurta ve bir sarısı ilâve edilip hepsi birden tekrar yuğrulur et tahtası üzerinde uzatılarak yuvarlanır sonra ortası açılır bu boşluğa 2 katı pişmiş yumurta haşlanmış havuçdan yerleştirilir üstü etle tamamen kapatılır 50gr sadeyağla fırına konur ara sıra bir kaşıkla yağ üzerine konur. iyice piştikden sonra 2 şer cm lik dilimlere kesilir. yanına kızarmış patates konur yağlı suyundanda salça yapılarak üzerine gezdirilir.",
         "ingredients": [
-            {"item": "Koyun kıyması", "item_en": "Ground lamb", "amount": "1,5 kg", "amount_en": "1.5 kg", "allergen_flag": null},
-            {"item": "Ekmek içi", "item_en": "Bread crumbs (interior)", "amount": "100 gr", "amount_en": "100 g", "allergen_flag": "no_gluten"},
+            {"item": "Koyun kıyması", "item_en": "Ground lamb", "amount": "1,5 kg", "amount_en": "1.5 kg", "allergen_flag": "no_red_meat"},
+            {"item": "Ekmek içi", "item_en": "Bread crumbs (interior)", "amount": "100 gr", "amount_en": "100 g", "allergen_flag": "gluten_free"},
             {"item": "Yumurta (2\u0027si bütün, 1\u0027inin sarısı iç harca; kalanlar haşlama/iç dolgu için)", "item_en": "Eggs (2 whole + 1 yolk for mixture; rest boiled for filling)", "amount": "6 adet", "amount_en": "6", "allergen_flag": "no_egg"},
             {"item": "Havuç", "item_en": "Carrot", "amount": "150 gr", "amount_en": "150 g", "allergen_flag": null},
             {"item": "Patates", "item_en": "Potatoes", "amount": "250 gr", "amount_en": "250 g", "allergen_flag": null},
-            {"item": "Sade yağ (50 gr iç/harç, 50 gr fırın/üzeri için)", "item_en": "Clarified butter / Ghee (50 g mixture, 50 g baking)", "amount": "100 gr", "amount_en": "100 g", "allergen_flag": "no_dairy"},
+            {"item": "Sade yağ (50 gr iç/harç, 50 gr fırın/üzeri için)", "item_en": "Clarified butter / Ghee (50 g mixture, 50 g baking)", "amount": "100 gr", "amount_en": "100 g", "allergen_flag": "dairy_free"},
             {"item": "Tuz", "item_en": "Salt", "amount": "Yeterince", "amount_en": "To taste", "allergen_flag": null},
             {"item": "Karabiber", "item_en": "Black pepper", "amount": "Yeterince", "amount_en": "To taste", "allergen_flag": null},
             {"item": "Su (ekmek içini ıslatmak ve pişirme suyu için)", "item_en": "Water (for soaking bread and roasting pan)", "amount": "Yeterince", "amount_en": "As needed", "allergen_flag": null}

@@ -12,7 +12,7 @@ VALUES (
     'home_legends',
     '/images/recipes/feyza-kek.jpg',
     ARRAY['RECIPES.TAGS.HOME_LEGENDS', 'RECIPES.TAGS.DESSERT', 'RECIPES.TAGS.CONTAINS_GLUTEN', 'RECIPES.TAGS.CONTAINS_DAIRY', 'RECIPES.TAGS.CONTAINS_EGG'],
-    ARRAY['no_gluten', 'no_wheat', 'no_dairy', 'no_egg'],
+    ARRAY['gluten_free', 'dairy_free', 'no_egg'],
     '{
         "servings": 12,
         "prep_time_min": 50,
@@ -25,13 +25,13 @@ VALUES (
             {"item": "Toz şeker (kek için)", "item_en": "Granulated sugar (for cake)", "amount": "1,5 su bardağı", "amount_en": "1.5 cups", "allergen_flag": null},
             {"item": "Sıvı yağ (kek için)", "item_en": "Vegetable oil (for cake)", "amount": "1 su bardağından biraz az", "amount_en": "Slightly less than 1 cup", "allergen_flag": null},
             {"item": "Kakao (kek için)", "item_en": "Cocoa powder (for cake)", "amount": "3 yemek kaşığı", "amount_en": "3 tbsp", "allergen_flag": null},
-            {"item": "Un (kek için)", "item_en": "All-purpose flour (for cake)", "amount": "1,5 su bardağı", "amount_en": "1.5 cups", "allergen_flag": "no_gluten"},
+            {"item": "Un (kek için)", "item_en": "All-purpose flour (for cake)", "amount": "1,5 su bardağı", "amount_en": "1.5 cups", "allergen_flag": "gluten_free"},
             {"item": "Kabartma tozu (kek için)", "item_en": "Baking powder (for cake)", "amount": "1,5 paket", "amount_en": "1.5 packets (~15 g)", "allergen_flag": null},
             {"item": "Su (ıslatma karışımı için)", "item_en": "Water (for soaking mixture)", "amount": "2 su bardağı", "amount_en": "2 cups", "allergen_flag": null},
             {"item": "Kakao (ıslatma karışımı için)", "item_en": "Cocoa powder (for soaking mixture)", "amount": "1,5 yemek kaşığı", "amount_en": "1.5 tbsp", "allergen_flag": null},
-            {"item": "Çikolata sosu (üzeri için)", "item_en": "Chocolate sauce mix (for topping)", "amount": "1 paket", "amount_en": "1 packet", "allergen_flag": "no_dairy"},
-            {"item": "Krem şanti (üzeri için)", "item_en": "Whipped cream powder (for topping)", "amount": "1 paket", "amount_en": "1 packet", "allergen_flag": "no_dairy"},
-            {"item": "Süt (üzeri için, paket tarifine göre paylaştırılır)", "item_en": "Milk (for topping, divided per package instructions)", "amount": "2,5 su bardağı", "amount_en": "2.5 cups", "allergen_flag": "no_dairy"}
+            {"item": "Çikolata sosu (üzeri için)", "item_en": "Chocolate sauce mix (for topping)", "amount": "1 paket", "amount_en": "1 packet", "allergen_flag": "dairy_free"},
+            {"item": "Krem şanti (üzeri için)", "item_en": "Whipped cream powder (for topping)", "amount": "1 paket", "amount_en": "1 packet", "allergen_flag": "dairy_free"},
+            {"item": "Süt (üzeri için, paket tarifine göre paylaştırılır)", "item_en": "Milk (for topping, divided per package instructions)", "amount": "2,5 su bardağı", "amount_en": "2.5 cups", "allergen_flag": "dairy_free"}
         ],
         "steps": [
             "Fırını önceden ısıtıp tepsiyi veya kalıbı yağlayın.",

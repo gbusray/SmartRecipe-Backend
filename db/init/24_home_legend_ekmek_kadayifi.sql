@@ -12,7 +12,7 @@ VALUES (
     'home_legends',
     'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFIZeJXMUHVkO_mSgBIy3qnPQg3nXZHnNc8_OPPx5WSw&s=10',
     ARRAY['RECIPES.TAGS.HOME_LEGENDS', 'RECIPES.TAGS.DESSERT', 'RECIPES.TAGS.CONTAINS_GLUTEN'],
-    ARRAY['no_gluten', 'no_wheat'],
+    ARRAY['gluten_free'],
     '{
         "servings": 10,
         "prep_time_min": 50,
@@ -21,7 +21,7 @@ VALUES (
         "source_note_tr": "Home Legends aile ve ev mutfağından, küçük boy ekmek kadayıfıyla daha iyi sonuç veren klasik ev yapımı Ekmek Kadayıfı tarifi.",
         "source_note_en": "From the Home Legends family kitchen—traditional homemade Ekmek Kadayıfı (best prepared with a small-sized ekmek kadayıfı base).",
         "ingredients": [
-            {"item": "Ekmek kadayıfı (küçük boy tercih edilir)", "item_en": "Ekmek kadayıfı base (small size recommended)", "amount": "1 adet", "amount_en": "1", "allergen_flag": "no_gluten"},
+            {"item": "Ekmek kadayıfı (küçük boy tercih edilir)", "item_en": "Ekmek kadayıfı base (small size recommended)", "amount": "1 adet", "amount_en": "1", "allergen_flag": "gluten_free"},
             {"item": "Toz şeker (kestirme / şerbet için)", "item_en": "Granulated sugar (for syrup)", "amount": "2 kg", "amount_en": "2 kg", "allergen_flag": null},
             {"item": "Su (yıkama, ıslatma ve şerbet için)", "item_en": "Water (for rinsing, soaking, and syrup)", "amount": "Yeterince", "amount_en": "As needed", "allergen_flag": null}
         ],

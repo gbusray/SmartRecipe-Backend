@@ -12,7 +12,7 @@ VALUES (
     'home_legends',
     '/images/recipes/kakaolu-serbetli-kurabiye.jpg',
     ARRAY['RECIPES.TAGS.HOME_LEGENDS', 'RECIPES.TAGS.DESSERT', 'RECIPES.TAGS.CONTAINS_GLUTEN', 'RECIPES.TAGS.CONTAINS_DAIRY', 'RECIPES.TAGS.CONTAINS_EGG'],
-    ARRAY['no_egg', 'no_dairy', 'no_gluten', 'no_wheat'],
+    ARRAY['no_egg', 'dairy_free', 'gluten_free', 'no_coconut'],
     '{
         "servings": 20,
         "prep_time_min": 45,
@@ -23,13 +23,13 @@ VALUES (
         "ingredients": [
             {"item": "Yumurta", "item_en": "Eggs", "amount": "3 adet", "amount_en": "3", "allergen_flag": "no_egg"},
             {"item": "Toz şeker (hamur için)", "item_en": "Granulated sugar (for dough)", "amount": "1 çay bardağı", "amount_en": "1/2 cup", "allergen_flag": null},
-            {"item": "Margarin", "item_en": "Margarine or butter", "amount": "1 paket (250 gr)", "amount_en": "1 packet (250 g)", "allergen_flag": "no_dairy"},
+            {"item": "Margarin", "item_en": "Margarine or butter", "amount": "1 paket (250 gr)", "amount_en": "1 packet (250 g)", "allergen_flag": "dairy_free"},
             {"item": "Kakao", "item_en": "Cocoa powder", "amount": "2 yemek kaşığı", "amount_en": "2 tbsp", "allergen_flag": null},
             {"item": "Kabartma tozu", "item_en": "Baking powder", "amount": "1 paket", "amount_en": "1 packet (~10 g)", "allergen_flag": null},
-            {"item": "Un", "item_en": "All-purpose flour", "amount": "Aldığı kadar", "amount_en": "As needed for soft dough", "allergen_flag": "no_gluten"},
+            {"item": "Un", "item_en": "All-purpose flour", "amount": "Aldığı kadar", "amount_en": "As needed for soft dough", "allergen_flag": "gluten_free"},
             {"item": "Su (şerbet için)", "item_en": "Water (for syrup)", "amount": "1 su bardağı", "amount_en": "1 cup", "allergen_flag": null},
             {"item": "Toz şeker (şerbet için)", "item_en": "Granulated sugar (for syrup)", "amount": "1,5 su bardağı", "amount_en": "1.5 cups", "allergen_flag": null},
-            {"item": "Hindistan cevizi (kaplama için)", "item_en": "Shredded coconut (for coating)", "amount": "Yeterince", "amount_en": "For coating", "allergen_flag": null}
+            {"item": "Hindistan cevizi (kaplama için)", "item_en": "Shredded coconut (for coating)", "amount": "Yeterince", "amount_en": "For coating", "allergen_flag": "no_coconut"}
         ],
         "steps": [
             "Yumurta, toz şeker, margarin, kakao, kabartma tozu ve aldığı kadar unla yumuşak bir hamur yoğurun.",

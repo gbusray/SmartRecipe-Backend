@@ -13,7 +13,7 @@ VALUES (
     'home_legends',
     '/images/recipes/yalanci-tavuk-gogsu.jpg',
     ARRAY['RECIPES.TAGS.HOME_LEGENDS', 'RECIPES.TAGS.DESSERT', 'RECIPES.TAGS.CONTAINS_GLUTEN', 'RECIPES.TAGS.CONTAINS_DAIRY'],
-    ARRAY['no_gluten', 'no_wheat', 'no_dairy'],
+    ARRAY['gluten_free', 'dairy_free'],
     '{
         "servings": 10,
         "prep_time_min": 30,
@@ -22,9 +22,9 @@ VALUES (
         "source_note_tr": "Home Legends aile ve ev mutfağından, kavrulmuş un ve sütle pişirilip mikserle çırpılarak ipeksi kıvam alan klasik Yalancı Tavuk Göğsü tarifi.",
         "source_note_en": "From the Home Legends family kitchen—classic Turkish Yalancı Tavuk Göğsü made by roasting flour in butter/margarine, simmering with milk, and whipping with a mixer for a silky texture.",
         "ingredients": [
-            {"item": "Un", "item_en": "All-purpose flour", "amount": "2 çay bardağı", "amount_en": "1 cup (~120 g)", "allergen_flag": "no_gluten"},
-            {"item": "Tereyağı veya margarin (yarım paket)", "item_en": "Butter or margarine (half packet)", "amount": "125 gr", "amount_en": "125 g", "allergen_flag": "no_dairy"},
-            {"item": "Süt", "item_en": "Milk", "amount": "1000 gr (1 lt)", "amount_en": "1 liter", "allergen_flag": "no_dairy"},
+            {"item": "Un", "item_en": "All-purpose flour", "amount": "2 çay bardağı", "amount_en": "1 cup (~120 g)", "allergen_flag": "gluten_free"},
+            {"item": "Tereyağı veya margarin (yarım paket)", "item_en": "Butter or margarine (half packet)", "amount": "125 gr", "amount_en": "125 g", "allergen_flag": "dairy_free"},
+            {"item": "Süt", "item_en": "Milk", "amount": "1000 gr (1 lt)", "amount_en": "1 liter", "allergen_flag": "dairy_free"},
             {"item": "Toz şeker", "item_en": "Granulated sugar", "amount": "2 çay bardağı", "amount_en": "1 cup (~180 g)", "allergen_flag": null}
         ],
         "steps": [

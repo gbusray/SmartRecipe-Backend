@@ -13,7 +13,7 @@ VALUES (
     'granny',
     '/images/recipes/sungar-tatlisi-adeviye.jpg',
     ARRAY['RECIPES.TAGS.GRANNY', 'RECIPES.TAGS.TRADITIONAL'],
-    ARRAY['no_egg', 'no_gluten', 'no_wheat', 'no_almond', 'no_pistachio'],
+    ARRAY['no_egg', 'gluten_free', 'no_almond', 'no_pistachio'],
     '{
         "servings": 8,
         "prep_time_min": 55,
@@ -25,7 +25,7 @@ VALUES (
         "ingredients": [
             {"item": "Yumurta (4–5 sarısı hamura, akları ayrı)", "item_en": "Eggs (whites separated, 4–5 yolks for batter)", "amount": "8 adet", "amount_en": "8", "allergen_flag": "no_egg"},
             {"item": "Toz şeker", "item_en": "Granulated sugar", "amount": "500 gr", "amount_en": "500 g", "allergen_flag": null},
-            {"item": "İrmik", "item_en": "Semolina", "amount": "100 gr", "amount_en": "100 g", "allergen_flag": "no_gluten"},
+            {"item": "İrmik", "item_en": "Semolina", "amount": "100 gr", "amount_en": "100 g", "allergen_flag": "gluten_free"},
             {"item": "Pirinç unu", "item_en": "Rice flour", "amount": "100 gr", "amount_en": "100 g", "allergen_flag": null},
             {"item": "Limon (şerbet için)", "item_en": "Lemon (for syrup)", "amount": "1/4 adet", "amount_en": "1/4", "allergen_flag": null},
             {"item": "Su (şerbet için)", "item_en": "Water (for syrup)", "amount": "1 lt", "amount_en": "1 liter", "allergen_flag": null},

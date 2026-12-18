@@ -13,7 +13,7 @@ VALUES (
     'granny',
     '/images/recipes/vanilyali-ay-adeviye.jpg',
     ARRAY['RECIPES.TAGS.GRANNY', 'RECIPES.TAGS.TRADITIONAL'],
-    ARRAY['no_gluten', 'no_wheat', 'no_dairy', 'no_almond'],
+    ARRAY['gluten_free', 'dairy_free', 'no_almond'],
     '{
         "servings": 8,
         "prep_time_min": 45,
@@ -23,8 +23,8 @@ VALUES (
         ],
         "original_notebook_text": "Vanlyalı Ay\n\nMalzeme:\n275 gr un 200 gr tereyağ 100 gr badem vanilya 225 gr pudra şeker\n\nYapılışı:\nUn hamur tahtasına elenir ortası açılıp tereyağ konur bıçakla incecik kıyılır 100 gr badem haşlanarak kabuğu soyulur badem makinesinden geçirilir evvelce hazırlanan una ilâve edilir 75 gr pudra şeker ilâvesi ile yoğrulur 10-15 dakika dinnendikden sonra 2 fındık büyüklüğünde avuç içinde yuvarlanır sonra tahta üzerinde ince 5-6 cm lik uzunluğunda çubuklar yapılır ay şekli verilerek tepsiye koyup orta sıcaklık fırında beyaz renkte pişirilir sonra vanilyalı pudra şekere batırılıp servis tabağına alınır.",
         "ingredients": [
-            {"item": "Un", "item_en": "Wheat flour", "amount": "275 gr", "amount_en": "275 g", "allergen_flag": "no_gluten"},
-            {"item": "Tereyağı", "item_en": "Butter", "amount": "200 gr", "amount_en": "200 g", "allergen_flag": "no_dairy"},
+            {"item": "Un", "item_en": "Wheat flour", "amount": "275 gr", "amount_en": "275 g", "allergen_flag": "gluten_free"},
+            {"item": "Tereyağı", "item_en": "Butter", "amount": "200 gr", "amount_en": "200 g", "allergen_flag": "dairy_free"},
             {"item": "Badem", "item_en": "Almonds", "amount": "100 gr", "amount_en": "100 g", "allergen_flag": "no_almond"},
             {"item": "Pudra şekeri (75 gr hamura, kalanı kaplama için)", "item_en": "Powdered sugar (75 g for dough, rest for coating)", "amount": "225 gr", "amount_en": "225 g", "allergen_flag": null},
             {"item": "Vanilya", "item_en": "Vanilla sugar", "amount": "1 paket / yeterince", "amount_en": "1 packet / to taste", "allergen_flag": null}
