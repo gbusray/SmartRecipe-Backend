@@ -13,7 +13,7 @@ VALUES (
     'granny',
     '/images/recipes/cerkez-tavugu-adeviye.jpg',
     ARRAY['RECIPES.TAGS.GRANNY', 'RECIPES.TAGS.TRADITIONAL'],
-    ARRAY['no_walnut', 'gluten_free', 'no_poultry'],
+    ARRAY['no_walnut', 'gluten_free', 'no_poultry', 'no_pepper'],
     '{
         "servings": 6,
         "prep_time_min": 60,
@@ -26,9 +26,9 @@ VALUES (
             {"item": "Tavuk", "item_en": "Whole Chicken", "amount": "1 adet", "amount_en": "1 whole", "allergen_flag": "no_poultry"},
             {"item": "Ceviz içi", "item_en": "Walnut kernels", "amount": "300 gr", "amount_en": "300 g", "allergen_flag": "no_walnut"},
             {"item": "Bayat ekmek içi", "item_en": "Stale bread crumbs (interior)", "amount": "250 gr", "amount_en": "250 g", "allergen_flag": "gluten_free"},
-            {"item": "Kırmızı biber", "item_en": "Paprika / Red pepper", "amount": "2 kahve kaşığı", "amount_en": "2 tsp", "allergen_flag": null},
+            {"item": "Kırmızı biber", "item_en": "Paprika / Red pepper", "amount": "2 kahve kaşığı", "amount_en": "2 tsp", "allergen_flag": "no_pepper"},
             {"item": "Tuz", "item_en": "Salt", "amount": "Yeterince", "amount_en": "To taste", "allergen_flag": null},
-            {"item": "Karabiber", "item_en": "Black pepper", "amount": "Yeterince", "amount_en": "To taste", "allergen_flag": null},
+            {"item": "Karabiber", "item_en": "Black pepper", "amount": "Yeterince", "amount_en": "To taste", "allergen_flag": "no_pepper"},
             {"item": "Maydanoz", "item_en": "Parsley", "amount": "Süslemek için", "amount_en": "For garnish", "allergen_flag": null},
             {"item": "Su (tavuğu haşlamak için)", "item_en": "Water (for boiling the chicken)", "amount": "Üzerini çıkacak kadar", "amount_en": "Enough to cover", "allergen_flag": null}
         ],

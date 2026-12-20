@@ -78,6 +78,7 @@ VALUES
     ('no_allium', 'ALLERGENS.NO_ALLIUM', 'Excludes garlic and onion family.'),
     ('no_sulfites', 'ALLERGENS.NO_SULFITES', 'Excludes sulfur dioxide and sulfite preservatives.'),
     ('no_turmeric', 'ALLERGENS.NO_TURMERIC', 'Excludes turmeric.'),
+    ('no_pepper', 'ALLERGENS.NO_PEPPER', 'Excludes all peppers and peppercorn spices: black pepper, paprika, chili flakes, and fresh bell/hot peppers.'),
 
     -- 8. Özel Etiket Desteği
     ('other', 'ALLERGENS.OTHER', 'User-defined custom dietary restriction tag.')

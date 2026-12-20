@@ -13,7 +13,7 @@ VALUES (
     'granny',
     '/images/recipes/mayonesli-balik-adeviye.jpg',
     ARRAY['RECIPES.TAGS.GRANNY', 'RECIPES.TAGS.TRADITIONAL'],
-    ARRAY['no_fish', 'no_egg', 'no_mustard_seed', 'no_celery'],
+    ARRAY['no_fish', 'no_egg', 'no_mustard_seed', 'no_celery', 'no_pepper'],
     '{
         "servings": 6,
         "prep_time_min": 65,
@@ -30,7 +30,7 @@ VALUES (
             {"item": "Havuç", "item_en": "Carrot", "amount": "150 gr", "amount_en": "150 g", "allergen_flag": null},
             {"item": "Kereviz", "item_en": "Celery", "amount": "150 gr", "amount_en": "150 g", "allergen_flag": "no_celery"},
             {"item": "Defne yaprağı", "item_en": "Bay leaf", "amount": "1 adet", "amount_en": "1 leaf", "allergen_flag": null},
-            {"item": "Tane karabiber", "item_en": "Whole black peppercorns", "amount": "Biraz", "amount_en": "A pinch", "allergen_flag": null},
+            {"item": "Tane karabiber", "item_en": "Whole black peppercorns", "amount": "Biraz", "amount_en": "A pinch", "allergen_flag": "no_pepper"},
             {"item": "Limon", "item_en": "Lemon", "amount": "Yarım", "amount_en": "Half", "allergen_flag": null},
             {"item": "Tuz", "item_en": "Salt", "amount": "Yeterince", "amount_en": "To taste", "allergen_flag": null}
         ],

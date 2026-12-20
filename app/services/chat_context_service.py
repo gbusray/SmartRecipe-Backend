@@ -80,7 +80,21 @@ def get_active_restrictions(
             label = (row.description or "").strip() or hint_labels.get(row.code) or _default_restriction_label(
                 row.code, row.description, True
             )
-            description = f"User-defined custom exclusion: {label}"
+            norm_label = label.casefold()
+            if "biber" in norm_label or "pepper" in norm_label:
+                description = (
+                    f"User-defined custom exclusion: {label}. "
+                    "STRICTLY EXCLUDE ALL pepper varieties and peppercorn spices: "
+                    "black pepper (karabiber), white/green peppercorns, red pepper/paprika/chili flakes "
+                    "(kırmızı biber, pul biber, toz biber, isot), chili/hot peppers, "
+                    "fresh bell/sweet/green/kapia peppers (yeşil/kapya/dolmalık biber), and pepper paste (biber salçası)."
+                )
+            else:
+                description = (
+                    f"User-defined custom exclusion: {label}. "
+                    "Strictly exclude the exact item AND all dried, ground, powdered, spice, peppercorn, "
+                    "paste, sauce, oil, or fresh culinary variants of it."
+                )
         else:
             label = hint_labels.get(row.code) or _default_restriction_label(
                 row.code, row.description, False

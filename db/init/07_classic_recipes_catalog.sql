@@ -19,7 +19,7 @@ VALUES (
     'classic',
     'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=800',
     ARRAY['RECIPES.TAGS.CLASSIC', 'RECIPES.TAGS.MAIN_DISH', 'RECIPES.TAGS.HIGH_PROTEIN', 'ALLERGENS.GLUTEN_FREE', 'ALLERGENS.DAIRY_FREE'],
-    ARRAY['no_red_meat', 'no_tomato'],
+    ARRAY['no_red_meat', 'no_tomato', 'no_pepper'],
     '{
         "servings": 2,
         "prep_time_min": 25,
@@ -35,7 +35,7 @@ VALUES (
             {"item": "Dana Döş Kıyma", "amount": "500 g", "allergen_flag": "no_red_meat", "note": "Köfte başı yaklaşık 200 g dana döş kullanılır; ideal yağ oranı sulu doku verir"},
             {"item": "Ketçap", "amount": "1 yemek kaşığı (15 ml)", "allergen_flag": "no_tomato", "note": "Hafif tatlılık ve karamelizasyon için"},
             {"item": "Tuz", "amount": "1 çay kaşığı (5 g)", "allergen_flag": null},
-            {"item": "Taze Çekilmiş Karabiber", "amount": "1/2 çay kaşığı", "allergen_flag": null}
+            {"item": "Taze Çekilmiş Karabiber", "amount": "1/2 çay kaşığı", "allergen_flag": "no_pepper"}
         ],
         "steps": [
             "500 g dana döş kıymayı geniş bir kaba alın; 1 yemek kaşığı (15 ml) ketçap, tuz ve karabiberi ekleyip eti sıkmadan, sadece malzemeler bütünleşene kadar nazikçe harmanlayın.",
@@ -53,7 +53,7 @@ VALUES (
                 {"item": "Ground Beef Brisket", "amount": "500 g", "allergen_flag": "no_red_meat", "note": "Use approx. 200 g beef brisket per patty; its fat ratio keeps the burger juicy"},
                 {"item": "Ketchup", "amount": "1 tbsp (15 ml)", "allergen_flag": "no_tomato", "note": "Adds subtle sweetness and caramelization"},
                 {"item": "Salt", "amount": "1 tsp (5 g)", "allergen_flag": null},
-                {"item": "Freshly Ground Black Pepper", "amount": "1/2 tsp", "allergen_flag": null}
+                {"item": "Freshly Ground Black Pepper", "amount": "1/2 tsp", "allergen_flag": "no_pepper"}
             ],
             "steps": [
                 "Place 500 g ground beef brisket in a bowl; gently combine with 1 tbsp (15 ml) ketchup, salt, and black pepper without overworking the meat.",
@@ -327,7 +327,7 @@ VALUES (
     'classic',
     'https://image-ikea.mncdn.com/urunler/2000_2000/IFB96004.jpg',
     ARRAY['RECIPES.TAGS.CLASSIC', 'RECIPES.TAGS.MAIN_DISH', 'ALLERGENS.DAIRY_FREE', 'ALLERGENS.NO_TOMATO', 'RECIPES.TAGS.HIGH_PROTEIN'],
-    ARRAY['no_red_meat', 'no_egg', 'no_allium', 'gluten_free', 'no_soy', 'no_mustard_seed'],
+    ARRAY['no_red_meat', 'no_egg', 'no_allium', 'gluten_free', 'no_soy', 'no_mustard_seed', 'no_pepper'],
     '{
         "servings": 4,
         "prep_time_min": 40,
@@ -343,7 +343,7 @@ VALUES (
             {"item": "Klasik Galeta Unu / Panko (veya glütensiz alternatif: 1 adet haşlanmış ezilmiş orta boy patates)", "amount": "4 yemek kaşığı (60 ml)", "allergen_flag": "gluten_free", "note": "Köfte bağlayıcı — glütensiz ve ekstra yumuşak doku için haşlanmış patates kullanabilirsiniz"},
             {"item": "Et Suyu (galeta unu kullanıyorsanız nemlendirmek için)", "amount": "3-4 yemek kaşığı (45-60 ml)", "allergen_flag": null, "note": "Köfte harcı için — köftelerin kurumasını önler"},
             {"item": "Yenibahar (Allspice)", "amount": "1/4 çay kaşığı", "allergen_flag": null, "note": "İmza IKEA aroması (isteğe bağlı bir tutam muskat eklenebilir, yoksa atlanabilir)"},
-            {"item": "Tuz ve Taze Çekilmiş Karabiber", "amount": "1 çay kaşığı tuz, 1/2 çay kaşığı karabiber", "allergen_flag": null, "note": "Köfte harcı için"},
+            {"item": "Tuz ve Taze Çekilmiş Karabiber", "amount": "1 çay kaşığı tuz, 1/2 çay kaşığı karabiber", "allergen_flag": "no_pepper", "note": "Köfte harcı için"},
             {"item": "Zeytinyağı", "amount": "2 yemek kaşığı (30 ml)", "allergen_flag": null, "note": "Köfteleri mühürlemek için"},
             {"item": "Zeytinyağı veya Bitkisel Tereyağı", "amount": "2 yemek kaşığı (30 ml)", "allergen_flag": null, "note": "İkonik kahverengi sos için"},
             {"item": "Buğday Unu (veya glütensiz sos için 2 yemek kaşığı mısır nişastası / pirinç unu)", "amount": "2 yemek kaşığı (30 ml)", "allergen_flag": "gluten_free", "note": "Sos bağlayıcı (meyane)"},
@@ -377,7 +377,7 @@ VALUES (
                 {"item": "Breadcrumbs / Panko (or gluten-free option: 1 medium boiled & mashed potato)", "amount": "4 tbsp (60 ml)", "allergen_flag": "gluten_free", "note": "Binder — use mashed boiled potato for a gluten-free, ultra-tender texture"},
                 {"item": "Beef Broth (to moisten breadcrumbs)", "amount": "3-4 tbsp (45-60 ml)", "allergen_flag": null, "note": "Keeps meatballs moist while cooking"},
                 {"item": "Ground Allspice", "amount": "1/4 tsp", "allergen_flag": null, "note": "Signature IKEA aroma (a pinch of nutmeg is optional)"},
-                {"item": "Salt & Freshly Ground Black Pepper", "amount": "1 tsp salt, 1/2 tsp pepper", "allergen_flag": null, "note": "For meatballs"},
+                {"item": "Salt & Freshly Ground Black Pepper", "amount": "1 tsp salt, 1/2 tsp pepper", "allergen_flag": "no_pepper", "note": "For meatballs"},
                 {"item": "Olive Oil", "amount": "2 tbsp (30 ml)", "allergen_flag": null, "note": "For searing the meatballs"},
                 {"item": "Olive Oil or Plant-Based Butter", "amount": "2 tbsp (30 ml)", "allergen_flag": null, "note": "For the iconic brown gravy"},
                 {"item": "Wheat Flour (or 2 tbsp cornstarch / rice flour for gluten-free)", "amount": "2 tbsp (30 ml)", "allergen_flag": "gluten_free", "note": "Sauce thickener (roux)"},

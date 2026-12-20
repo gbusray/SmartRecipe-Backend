@@ -13,7 +13,7 @@ VALUES (
     'granny',
     '/images/recipes/rule-kofte-adeviye.jpg',
     ARRAY['RECIPES.TAGS.GRANNY', 'RECIPES.TAGS.TRADITIONAL'],
-    ARRAY['no_egg', 'gluten_free', 'dairy_free', 'no_red_meat'],
+    ARRAY['no_egg', 'gluten_free', 'dairy_free', 'no_red_meat', 'no_pepper'],
     '{
         "servings": 8,
         "prep_time_min": 75,
@@ -30,7 +30,7 @@ VALUES (
             {"item": "Patates", "item_en": "Potatoes", "amount": "250 gr", "amount_en": "250 g", "allergen_flag": null},
             {"item": "Sade yağ (50 gr iç/harç, 50 gr fırın/üzeri için)", "item_en": "Clarified butter / Ghee (50 g mixture, 50 g baking)", "amount": "100 gr", "amount_en": "100 g", "allergen_flag": "dairy_free"},
             {"item": "Tuz", "item_en": "Salt", "amount": "Yeterince", "amount_en": "To taste", "allergen_flag": null},
-            {"item": "Karabiber", "item_en": "Black pepper", "amount": "Yeterince", "amount_en": "To taste", "allergen_flag": null},
+            {"item": "Karabiber", "item_en": "Black pepper", "amount": "Yeterince", "amount_en": "To taste", "allergen_flag": "no_pepper"},
             {"item": "Su (ekmek içini ıslatmak ve pişirme suyu için)", "item_en": "Water (for soaking bread and roasting pan)", "amount": "Yeterince", "amount_en": "As needed", "allergen_flag": null}
         ],
         "steps": [
