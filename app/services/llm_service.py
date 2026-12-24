@@ -283,6 +283,9 @@ def _detect_potential_allergen_leaks(
 
     for ingredient in payload.adaptedRecipe.ingredients:
         item_lower = ingredient.item.lower()
+        # Strip parenthetical usage notes like "(krema için)" or "(for frosting)" so
+        # safe ingredients aren't falsely flagged by words in the section note.
+        item_core = re.sub(r"\([^)]*\)", " ", item_lower).strip() or item_lower
         if _contains_safe_modifier(item_lower):
             continue
 
@@ -300,7 +303,7 @@ def _detect_potential_allergen_leaks(
                 candidate_terms.extend(_STANDARD_FORBIDDEN_KEYWORDS.get(restriction.code, ()))
 
             for term in candidate_terms:
-                if re.search(rf"(?<!\w){re.escape(term)}(?!\w)", item_lower):
+                if re.search(rf"(?<!\w){re.escape(term)}(?!\w)", item_core):
                     pair = (restriction.code, ingredient.item)
                     if pair in seen_pairs:
                         break
