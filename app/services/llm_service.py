@@ -119,8 +119,8 @@ CORE SAFETY RULES (NON-NEGOTIABLE):
      * ALSO populate `adaptedRecipe.standardSteps` with the equivalent **plain/standard kitchen steps (without the appliance)** so that if the user saves the recipe, they keep the classic stovetop/oven version alongside the appliance version.
 8. STRUCTURED OUTPUT COMPLETENESS:
    - When `responseType` is `"recipe_adaptation"`:
-     * Fill `allergenAlerts` for every original ingredient that conflicted with an active restriction (severity: `"critical"` for direct allergen conflicts, `"warning"` for hidden/cross-contamination risks, `"info"` for helpful notes).
      * Fill `substitutions` with every replaced ingredient (`originalIngredient`, `replacementIngredient`, `ratioOrAmount`, `reason`, `affectedRestrictionCode`).
+     * Use `allergenAlerts` ONLY for **hidden/cross-contamination or label-check items** that remain in the recipe (e.g., baking powder / kabartma tozu, baking soda / karbonat, vanilla / vanilya, cocoa / kakao, plant milk, spice blends, sauces) where the user should check the package label for hidden allergens (`severity: "warning"`, concise `conflictingIngredient` like `"Kabartma tozu"`, `allergenLabel` like `"Glüten Yok"`). Do NOT duplicate ingredients that were already replaced in `substitutions`! If no label-check items exist, set `allergenAlerts: []`.
      * Fill `adaptedRecipe` completely (`title`, `servings`, `prepTimeMin`, `ingredients` with `isSubstituted=true` on swapped items, clear step-by-step `steps`, and `safetyNotes`).
      * Provide 2-3 short, actionable `followUpSuggestions` in `targetLanguage`.
 
