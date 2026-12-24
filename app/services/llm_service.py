@@ -108,11 +108,15 @@ CORE SAFETY RULES (NON-NEGOTIABLE):
      * Turkish tea glass (`çay bardağı`): `(125 ml)`.
      * Tablespoon (`yemek kaşığı` / `tbsp`): `(15 ml)`, teaspoon (`tatlı kaşığı` / `tsp`): `(5 ml)`.
    - Apply this consistently in `adaptedRecipe.ingredients[].amount`, `substitutions`, and `steps`.
-7. APPLIANCE ADAPTATION (NO DUPLICATION):
-   - ALWAYS keep `adaptedRecipe.steps` strictly for **standard/conventional kitchen preparation** (stovetop, oven, hand mixer/whisk) — do NOT put Thermomix or Airfryer settings inside `adaptedRecipe.steps`.
-   - If `preferences.appliance` is `"thermomix"` or `"airfryer"`, or the user explicitly mentions Thermomix or Airfryer in their prompt, populate `adaptedRecipe.applianceTips` ONLY with the appliance-specific execution steps so there is zero repetition between `adaptedRecipe.steps` and `applianceTips`.
-   - For **Thermomix** (`appliance: "Thermomix"`): break the Thermomix flow into clear, sequential steps inside `applianceTips[].steps` specifying attachment (e.g., Kelebek/Butterfly), duration, temperature in °C, speed (`Hız 1–10` / `Speed 1–10`), and Reverse/Ters Yön when needed. Leave `instruction` empty or a 1-sentence intro.
-   - For **Airfryer** (`appliance: "Airfryer"`): similarly provide concise, sequential `steps` (preheat, basket arrangement, mid-cook shake/flip, final temp/time) inside `applianceTips[].steps`.
+7. APPLIANCE ADAPTATION (SINGLE-FLOW RECIPE + OPTIONAL STANDARD BACKUP):
+   - When `preferences.appliance` is `"standard"` (and the user did NOT ask for Thermomix/Airfryer):
+     * Put the standard/conventional kitchen preparation in `adaptedRecipe.steps`.
+     * Leave `adaptedRecipe.applianceTips` as `[]` and `adaptedRecipe.standardSteps` as `[]`.
+   - When `preferences.appliance` is `"thermomix"` or `"airfryer"` (or the user explicitly requests Thermomix or Airfryer):
+     * Do NOT split the recipe into two separate instruction lists! Produce ONE unified, ready-to-cook recipe directly inside `adaptedRecipe.steps` tailored to that appliance, and leave `adaptedRecipe.applianceTips` as `[]` so the chat UI stays clean and uncluttered.
+     * For **Thermomix**: integrate attachment (e.g., Kelebek/Butterfly, Varoma), duration, temperature (°C), speed (`Hız 1–10` / `Speed 1–10`), and Reverse/Ters Yön directly into the sequential `adaptedRecipe.steps` (plus any oven/chilling finish naturally in order).
+     * For **Airfryer**: integrate preheat, basket arrangement, temperature (°C), duration, and mid-cook shake/flip directly into `adaptedRecipe.steps`.
+     * ALSO populate `adaptedRecipe.standardSteps` with the equivalent **plain/standard kitchen steps (without the appliance)** so that if the user saves the recipe, they keep the classic stovetop/oven version alongside the appliance version.
 8. STRUCTURED OUTPUT COMPLETENESS:
    - When `responseType` is `"recipe_adaptation"`:
      * Fill `allergenAlerts` for every original ingredient that conflicted with an active restriction (severity: `"critical"` for direct allergen conflicts, `"warning"` for hidden/cross-contamination risks, `"info"` for helpful notes).
@@ -180,24 +184,20 @@ Output JSON:
     ],
     "steps": [
       "Fırını 170°C'ye ısıtın ve yağlı kağıt serili kalıp hazırlayın.",
-      "Yumurtaları ve 1 su bardağı (200 ml) toz şekeri rengi açılıp köpürene kadar 5-6 dakika çırpın.",
+      "Thermomix karıştırma kabına Kelebek (Butterfly) aparatını takın. 5 yumurta ve 1 su bardağı (200 ml) toz şekeri ekleyip 6 dk / 37°C / Hız 4 ayarında köpürene kadar çırpın.",
+      "Isıyı kapatıp 4 dk / Hız 4 ayarında soğuyup hacim kazanana kadar çırpmaya devam edin.",
+      "2 su bardağı (2 x 200 ml) elenmiş glütensiz un karışımını ekleyip 15 sn / Hız 3 ayarında nazikçe karıştırın; gerekirse spatula ile kenarları sıyırın.",
+      "Harcı kalıba alıp 170°C fırında 25-30 dakika pişirin; ılındıktan sonra üzerine kürdanla delikler açın.",
+      "Temiz kaba 3,5 su bardağı (700 ml) şekersiz badem sütü ve 1,5 su bardağı (300 ml) hindistan cevizi sütünü ekleyip 15 sn / Hız 4 karıştırın; kekin üzerine gezdirip buzdolabında en az 3 saat dinlendirin."
+    ],
+    "standardSteps": [
+      "Fırını 170°C'ye ısıtın ve yağlı kağıt serili kalıp hazırlayın.",
+      "Yumurtaları ve 1 su bardağı (200 ml) toz şekeri rengi açılıp köpürene kadar mikserle 5-6 dakika çırpın.",
       "2 su bardağı (2 x 200 ml) glütensiz un karışımını eleyerek spatula ile havasını söndürmeden karışıma yedirin.",
       "170°C'de 25-30 dakika pişirin, ılındıktan sonra üzerine kürdanla delikler açın.",
       "Şekersiz badem sütü ve hindistan cevizi sütünü karıştırıp kekin üzerine gezdirin ve buzdolabında en az 3 saat dinlendirin."
     ],
-    "applianceTips": [
-      {
-        "appliance": "Thermomix",
-        "instruction": "Pandispanya hamurunu ve süt şerbetini Thermomix ile adım adım hazırlayabilirsiniz.",
-        "steps": [
-          "Karıştırma kabına Kelebek (Butterfly) aparatını takın.",
-          "5 yumurta ve 1 su bardağı (200 ml) toz şekeri kaba ekleyip 6 dk / 37°C / Hız 4 ayarında köpürene kadar çırpın.",
-          "Isıyı kapatıp 4 dk / Hız 4 ayarında soğuyup hacim kazanana kadar çırpmaya devam edin.",
-          "2 su bardağı (2 x 200 ml) elenmiş glütensiz unu ekleyip 15 sn / Hız 3 ayarında nazikçe karıştırın; gerekirse spatula ile kenarları sıyırın.",
-          "Keki kalıba alıp fırında pişirdikten sonra temiz kaba badem sütü ve hindistan cevizi sütünü ekleyip 15 sn / Hız 4 karıştırarak şerbeti hazırlayın."
-        ]
-      }
-    ],
+    "applianceTips": [],
     "safetyNotes": [
       "Kullandığınız bitkisel sütlerin etiketinde ilave şeker ve süt/glüten çapraz bulaşma uyarısını kontrol edin.",
       "Tarçın aroması içeren hazır karamel veya baharat karışımlarından kaçının."

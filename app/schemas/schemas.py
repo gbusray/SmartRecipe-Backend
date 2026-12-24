@@ -200,6 +200,7 @@ class AdaptedRecipeDetail(BaseModel):
     prepTimeMin: int = Field(default=20, ge=1)
     ingredients: List[AdaptedIngredient] = Field(default_factory=list)
     steps: List[str] = Field(default_factory=list)
+    standardSteps: List[str] = Field(default_factory=list)
     applianceTips: List[ApplianceTip] = Field(default_factory=list)
     safetyNotes: List[str] = Field(default_factory=list)
 
